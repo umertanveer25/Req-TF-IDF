@@ -1,0 +1,5 @@
+Classifier,Accuracy (%) [Standard TF-IDF],Macro F1 (%) [Standard TF-IDF],Accuracy (%) [ReqTF-IDF],Macro F1 (%) [ReqTF-IDF],Macro F1 Delta (%)
+Cost-Sensitive Linear SVM,80.43 ± 3.54,66.79 ± 6.44,80.32 ± 3.74,66.98 ± 6.02,+0.19%
+Cost-Sensitive Logistic Reg,77.96 ± 3.94,66.12 ± 6.08,78.17 ± 4.08,66.39 ± 6.26,+0.27%
+Complement Naive Bayes,78.10 ± 3.75,62.83 ± 8.49,78.65 ± 3.84,64.36 ± 8.84,+1.53%
+Balanced Random Forest,66.46 ± 3.69,45.56 ± 8.60,66.91 ± 3.09,45.58 ± 7.51,+0.02%
