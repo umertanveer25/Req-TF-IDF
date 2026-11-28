@@ -108,7 +108,26 @@ To ensure strict scientific reproducibility and eliminate split bias, Req-TF-IDF
 
 ---
 
-## 4. Quickstart & Usage
+## 4. Real-World Validation on Avalanche Tooling (`arminreiter/avaxtoolkit`)
+
+To demonstrate real-world utility on modern decentralized infrastructure, we validated Req-TF-IDF on the production architecture and feature specifications of **[`arminreiter/avaxtoolkit`](https://github.com/arminreiter/avaxtoolkit)** (a local-first developer toolkit for the Avalanche ecosystem).
+
+### Validation Highlights:
+- **Zero-Dependency Vectorization:** Vectorized all 7 core subsystem specifications (Live Block Feed, Gas Tracker, Multi-Provider Contract Verification, Keystore Wallet, Status Diagnostics, L1s/Subnets, and Validator Explorer) into an $L_2$-normalized sparse matrix `(7, 183)` in **< 0.28 milliseconds**.
+- **Rescuing Critical Quality Anchors:** While standard TF-IDF down-weights recurring terms like *uptime* or *latency*, Req-TF-IDF successfully amplified domain-specific quality terms:
+  - **Fault-Tolerance (`FT`):** `uptime` boosted by **1.45x** (Req-IDF: `2.8722`)
+  - **Performance (`PE`):** `latency` & `throughput` boosted by **1.40x** (Req-IDF: `3.3408`)
+  - **Usability (`US`):** `responsive ui` boosted by **1.35x** (Req-IDF: `3.2215`)
+
+### Reproducing Avaxtoolkit Validation:
+```bash
+python src/validate_avaxtoolkit.py
+```
+*Audit data is archived in [`results/avaxtoolkit_validation_results.json`](https://github.com/umertanveer25/Req-TF-IDF/blob/main/results/avaxtoolkit_validation_results.json).*
+
+---
+
+## 5. Quickstart & Usage
 
 ### Installation
 ```bash
@@ -139,7 +158,7 @@ print("Feature dimension:", len(vectorizer.get_feature_names_out()))
 
 ---
 
-## 5. Repository Structure
+## 6. Repository Structure
 
 ```
 Req-TF-IDF/
@@ -147,17 +166,21 @@ Req-TF-IDF/
 ├── requirements.txt                   # Production dependencies (scikit-learn, numpy, pandas)
 ├── LICENSE                            # MIT License
 ├── .gitignore                         # Build and cache exclusion specifications
+├── contracts/
+│   └── RequirementsRegistry.sol       # Avalanche C-Chain smart contract for on-chain attestation
 ├── results/
-│   └── benchmark_30splits_comparison.csv  # Verified 30-split evaluation metrics across all models
+│   ├── benchmark_30splits_comparison.csv     # Verified 30-split evaluation metrics across all models
+│   └── avaxtoolkit_validation_results.json   # Real-world validation output on arminreiter/avaxtoolkit
 ├── src/
 │   ├── req_tfidf.py                   # Production ReqTFIDFVectorizer class with ISO/IEC 25010 priors
-│   └── benchmark_30splits.py          # Reproducible 30-split repeated stratified cross-validation script
+│   ├── benchmark_30splits.py          # Reproducible 30-split repeated stratified cross-validation script
+│   └── validate_avaxtoolkit.py        # Real-world validation script on arminreiter/avaxtoolkit
 └── figures/                           # Visualizations, confusion matrices, and weight distributions
 ```
 
 ---
 
-## 6. Citation
+## 7. Citation
 
 If you find Req-TF-IDF useful in your software requirements engineering or NLP research, please cite:
 
@@ -173,6 +196,6 @@ If you find Req-TF-IDF useful in your software requirements engineering or NLP r
 
 ---
 
-## 7. License
+## 8. License
 
 This project is licensed under the terms of the **MIT License**. See the [LICENSE](LICENSE) file for details.
