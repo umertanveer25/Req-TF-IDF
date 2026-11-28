@@ -1,0 +1,118 @@
+{
+  "repository": "https://github.com/arminreiter/avaxtoolkit",
+  "total_specifications": 7,
+  "matrix_shape": [
+    7,
+    183
+  ],
+  "vocabulary_size": 183,
+  "boosted_anchors": [
+    {
+      "term": "uptime",
+      "boost": 1.45,
+      "calibrated_req_idf": 2.872202416867003
+    },
+    {
+      "term": "diagnostics uptime",
+      "boost": 1.45,
+      "calibrated_req_idf": 3.4601268236238414
+    },
+    {
+      "term": "uptime analysis",
+      "boost": 1.45,
+      "calibrated_req_idf": 3.4601268236238414
+    },
+    {
+      "term": "stake uptime",
+      "boost": 1.45,
+      "calibrated_req_idf": 3.4601268236238414
+    },
+    {
+      "term": "uptime and",
+      "boost": 1.45,
+      "calibrated_req_idf": 3.4601268236238414
+    },
+    {
+      "term": "latency",
+      "boost": 1.4,
+      "calibrated_req_idf": 3.340812105567847
+    },
+    {
+      "term": "second latency",
+      "boost": 1.4,
+      "calibrated_req_idf": 3.340812105567847
+    },
+    {
+      "term": "latency tracking",
+      "boost": 1.4,
+      "calibrated_req_idf": 3.340812105567847
+    },
+    {
+      "term": "throughput",
+      "boost": 1.4,
+      "calibrated_req_idf": 3.340812105567847
+    },
+    {
+      "term": "and throughput",
+      "boost": 1.4,
+      "calibrated_req_idf": 3.340812105567847
+    },
+    {
+      "term": "throughput metrics",
+      "boost": 1.4,
+      "calibrated_req_idf": 3.340812105567847
+    },
+    {
+      "term": "ui",
+      "boost": 1.35,
+      "calibrated_req_idf": 3.2214973875118527
+    },
+    {
+      "term": "responsive ui",
+      "boost": 1.35,
+      "calibrated_req_idf": 3.2214973875118527
+    },
+    {
+      "term": "ui and",
+      "boost": 1.35,
+      "calibrated_req_idf": 3.2214973875118527
+    }
+  ],
+  "specifications": [
+    {
+      "module": "Live Block Feed",
+      "category": "Performance (PE)",
+      "text": "Live Block Feed: real-time C-Chain block explorer with 2-second polling, expandable block details, and inline transaction inspection"
+    },
+    {
+      "module": "Gas Tracker",
+      "category": "Performance (PE)",
+      "text": "Gas Tracker: current gas price, max fee, and priority fee with sub-second latency tracking"
+    },
+    {
+      "module": "Contract Verification",
+      "category": "Security (SE)",
+      "text": "Contract Verification: multi-provider verification status with Routescan, Snowscan, Sourcify, and Avalanche Explorer with source code viewer and proxy detection"
+    },
+    {
+      "module": "Wallet Keystore",
+      "category": "Security (SE)",
+      "text": "Persistent wallet storage with private key, mnemonic, and encrypted keystore import and export"
+    },
+    {
+      "module": "Status Diagnostics",
+      "category": "Fault-Tolerance (FT)",
+      "text": "Status Diagnostics: uptime analysis with 80% reward threshold tracking, recovery estimates, and actionable health recommendations"
+    },
+    {
+      "module": "L1s and Subnets",
+      "category": "Scalability (SC)",
+      "text": "L1s and Subnets: browse all L1s, blockchains, and subnet validators with sync status checks and throughput metrics"
+    },
+    {
+      "module": "Validator Overview",
+      "category": "Usability (US)",
+      "text": "Responsive UI and sortable table of all current validators with stake, uptime, and status dialogs"
+    }
+  ]
+}
