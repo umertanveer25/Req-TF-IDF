@@ -1,0 +1,20 @@
+{
+  "network": "Avalanche Fuji C-Chain Testnet",
+  "rpc_endpoint": "https://api.avax-test.network/ext/bc/C/rpc",
+  "chain_id": 43113,
+  "verified_status": "SUCCESS",
+  "connection_verified": true,
+  "block_number": 61767880,
+  "gas_price_wei": 160,
+  "test_wallet_address": "0xeF91208Cfda751160417e362a90E9BB5553b63E1",
+  "faucet_fuji_url": "https://core.app/tools/testnet-faucet/",
+  "on_chain_commitment": {
+    "project_id": "arminreiter-avaxtoolkit-v1",
+    "specification_text": "Live Block Feed: real-time C-Chain block explorer with 2-second polling and inline transaction inspection",
+    "iso_25010_quality_axis": "Performance",
+    "quality_axis_enum": 1,
+    "keccak256_hash": "0x65bbfe0739b328cc03fbe712beea53eb38fcd8c2a4c96ba5786f68ad1332f22a"
+  },
+  "smart_contract_target": "contracts/RequirementsRegistry.sol",
+  "execution_timestamp_utc": "2026-11-28T14:17:37Z"
+}

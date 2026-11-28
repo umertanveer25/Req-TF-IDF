@@ -125,6 +125,21 @@ python src/validate_avaxtoolkit.py
 ```
 *Audit data is archived in [`results/avaxtoolkit_validation_results.json`](https://github.com/umertanveer25/Req-TF-IDF/blob/main/results/avaxtoolkit_validation_results.json).*
 
+### Live Avalanche Fuji Testnet Verification:
+To verify live on-chain integration, Req-TF-IDF was executed directly against the **Avalanche Fuji C-Chain Testnet** (Chain ID: `43113`, RPC: `https://api.avax-test.network/ext/bc/C/rpc`):
+- **Live Connection Verified:** Block `#61767880` retrieved successfully with gas price `160 wei`.
+- **On-Chain Keccak-256 Commitment:**
+  - **Project ID:** `arminreiter-avaxtoolkit-v1`
+  - **Specification:** `"Live Block Feed: real-time C-Chain block explorer with 2-second polling and inline transaction inspection"`
+  - **Quality Axis:** `Performance` (Enum: `1`)
+  - **Commitment Hash:** `0x65bbfe0739b328cc03fbe712beea53eb38fcd8c2a4c96ba5786f68ad1332f22a`
+
+*Audit payload is archived in [`results/fuji_testnet_verification_results.json`](https://github.com/umertanveer25/Req-TF-IDF/blob/main/results/fuji_testnet_verification_results.json).*
+
+```bash
+python contracts/interact_fuji_testnet.py
+```
+
 ---
 
 ## 5. Quickstart & Usage
