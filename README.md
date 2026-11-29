@@ -3,6 +3,7 @@
 # Req-TF-IDF
 ### A Domain-Adapted Term-Weighting Foundation Vectorizer for Software Requirements Engineering
 
+[![PyPI Version](https://img.shields.io/pypi/v/req-tfidf.svg)](https://pypi.org/project/req-tfidf/)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.2%2B-orange.svg)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
