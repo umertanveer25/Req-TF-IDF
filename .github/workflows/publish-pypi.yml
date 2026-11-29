@@ -36,7 +36,14 @@ jobs:
       - name: Verify package archives with twine
         run: twine check dist/*
 
-      - name: Publish to PyPI
+      - name: Publish to PyPI via Trusted Publishing (OIDC)
+        if: ${{ secrets.PYPI_API_TOKEN == '' }}
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
+
+      - name: Publish to PyPI via API Token
+        if: ${{ secrets.PYPI_API_TOKEN != '' }}
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
