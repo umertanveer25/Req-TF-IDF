@@ -21,6 +21,24 @@ In technical specifications and software requirements, standard TF-IDF fails due
 - **Clamping universal modal verbs** (*"shall"*, *"must"*, *"will"*) to a strict $1.00\times$ multiplier to preserve vector norm geometry.
 - Applying **sublinear term frequency scaling** ($\text{TF}(t, d) = 1 + \log(f_{t,d})$).
 
+### Mathematical Verification: Standard TF-IDF vs. Req-TF-IDF Weights
+
+The table below demonstrates how Req-TF-IDF amplifies critical software quality terms while neutralizing universal legal verbs:
+
+| Term | Quality Category | Standard TF-IDF | **Req-TF-IDF** | Boost ($\Delta$) | Action Taken |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **`milliseconds`** | Performance (`PE`) | 1.9163 | **2.7786** | **+45.0%** | **Amplified (ISO/IEC 25010)** |
+| **`failover`** | Fault-Tolerance (`FT`) | 1.9163 | **2.7786** | **+45.0%** | **Amplified (ISO/IEC 25010)** |
+| **`encrypt`** | Security (`SE`) | 1.9163 | **2.6828** | **+40.0%** | **Amplified (ISO/IEC 25010)** |
+| **`authenticate`** | Security (`SE`) | 1.9163 | **2.6828** | **+40.0%** | **Amplified (ISO/IEC 25010)** |
+| **`redundant`** | Fault-Tolerance (`FT`) | 1.9163 | **2.6828** | **+40.0%** | **Amplified (ISO/IEC 25010)** |
+| **`intuitive`** | Usability (`US`) | 1.9163 | **2.6828** | **+40.0%** | **Amplified (ISO/IEC 25010)** |
+| **`interface`** | Usability (`US`) | 1.9163 | **2.4912** | **+30.0%** | **Amplified (ISO/IEC 25010)** |
+| `shall` | Contractual Modal Verb | 1.5108 | **1.5108** | **0.0%** | Clamped (Neutralized) |
+| `must` | Contractual Modal Verb | 1.9163 | **1.9163** | **0.0%** | Clamped (Neutralized) |
+| `system` | Generic Baseline Word | 1.9163 | **1.9163** | **0.0%** | Unweighted Baseline |
+| `database` | Generic Baseline Word | 1.9163 | **1.9163** | **0.0%** | Unweighted Baseline |
+
 ---
 
 ## Empirical Validation & Performance

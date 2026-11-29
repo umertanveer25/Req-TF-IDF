@@ -73,6 +73,24 @@ $$\Omega_{\text{domain}}(t) = \begin{cases} 1.35 - 1.45 & \text{if } t \in \text
 Vectors are projected onto the $L_2$ unit hypersphere:
 $$\mathbf{x}_{\text{req}} = \frac{\mathbf{x} \odot \frac{\mathbf{w}_{\text{Req-IDF}}}{\mathbf{w}_{\text{IDF}}}}{\left\|\mathbf{x} \odot \frac{\mathbf{w}_{\text{Req-IDF}}}{\mathbf{w}_{\text{IDF}}}\right\|_2}$$
 
+### Mathematical Proof of Domain Term Amplification:
+
+The table below illustrates the exact weights computed by Standard TF-IDF vs. Req-TF-IDF across requirements terms:
+
+| Term | Quality Category | Standard TF-IDF Weight | **Req-TF-IDF Weight** | Prior Boost ($\Delta$) | Status |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **`milliseconds`** | Performance (`PE`) | 1.9163 | **2.7786** | **+45.0%** | **Amplified (ISO/IEC 25010)** |
+| **`failover`** | Fault-Tolerance (`FT`) | 1.9163 | **2.7786** | **+45.0%** | **Amplified (ISO/IEC 25010)** |
+| **`encrypt`** | Security (`SE`) | 1.9163 | **2.6828** | **+40.0%** | **Amplified (ISO/IEC 25010)** |
+| **`authenticate`** | Security (`SE`) | 1.9163 | **2.6828** | **+40.0%** | **Amplified (ISO/IEC 25010)** |
+| **`redundant`** | Fault-Tolerance (`FT`) | 1.9163 | **2.6828** | **+40.0%** | **Amplified (ISO/IEC 25010)** |
+| **`intuitive`** | Usability (`US`) | 1.9163 | **2.6828** | **+40.0%** | **Amplified (ISO/IEC 25010)** |
+| **`interface`** | Usability (`US`) | 1.9163 | **2.4912** | **+30.0%** | **Amplified (ISO/IEC 25010)** |
+| `shall` | Contractual Modal Verb | 1.5108 | **1.5108** | **0.0%** | Neutralized / Clamped |
+| `must` | Contractual Modal Verb | 1.9163 | **1.9163** | **0.0%** | Neutralized / Clamped |
+| `system` | Generic Common Word | 1.9163 | **1.9163** | **0.0%** | Unweighted Baseline |
+| `database` | Generic Common Word | 1.9163 | **1.9163** | **0.0%** | Unweighted Baseline |
+
 ---
 
 ## 3. Empirical Benchmark Evaluation (30 Repeated Splits)
