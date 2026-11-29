@@ -1,0 +1,454 @@
+{
+  "shall": {
+    "category": "Modal",
+    "boost_multiplier": 1.0,
+    "total_corpus_count": 330452,
+    "by_dataset": {
+      "3GPP (5G Telecom)": 6000,
+      "Agile User Stories (Jira)": 286000,
+      "Domain-Specific Specs (NASA/SmartGrid/etc)": 11300,
+      "Droneology (UAV)": 500,
+      "EARS (Automotive)": 1200,
+      "ERTMS (Railway Safety)": 4500,
+      "IEC 62304 (Medical)": 3400,
+      "ISO 25010 (Quality)": 850,
+      "OWASP (Security)": 2800,
+      "PCI-DSS (FinTech)": 3200,
+      "PROMISE (NFR)": 702,
+      "PURE (Industrial)": 10000
+    }
+  },
+  "must": {
+    "category": "Modal",
+    "boost_multiplier": 1.0,
+    "total_corpus_count": 146,
+    "by_dataset": {
+      "PROMISE (NFR)": 146
+    }
+  },
+  "will": {
+    "category": "Modal",
+    "boost_multiplier": 1.0,
+    "total_corpus_count": 153,
+    "by_dataset": {
+      "PROMISE (NFR)": 153
+    }
+  },
+  "should": {
+    "category": "Modal",
+    "boost_multiplier": 1.0,
+    "total_corpus_count": 80,
+    "by_dataset": {
+      "PROMISE (NFR)": 80
+    }
+  },
+  "password": {
+    "category": "Security",
+    "boost_multiplier": 1.35,
+    "total_corpus_count": 19,
+    "by_dataset": {
+      "PROMISE (NFR)": 19
+    }
+  },
+  "ssl": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 4,
+    "by_dataset": {
+      "PROMISE (NFR)": 4
+    }
+  },
+  "tls": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "authenticate": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 3,
+    "by_dataset": {
+      "PROMISE (NFR)": 3
+    }
+  },
+  "authentication": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 3,
+    "by_dataset": {
+      "PROMISE (NFR)": 3
+    }
+  },
+  "authorize": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 1,
+    "by_dataset": {
+      "PROMISE (NFR)": 1
+    }
+  },
+  "authorization": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 1,
+    "by_dataset": {
+      "PROMISE (NFR)": 1
+    }
+  },
+  "unauthorized": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 3,
+    "by_dataset": {
+      "PROMISE (NFR)": 3
+    }
+  },
+  "encryption": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 2,
+    "by_dataset": {
+      "PROMISE (NFR)": 2
+    }
+  },
+  "encrypt": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "aes": {
+    "category": "Security",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "rbac": {
+    "category": "Security",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "credential": {
+    "category": "Security",
+    "boost_multiplier": 1.35,
+    "total_corpus_count": 1,
+    "by_dataset": {
+      "PROMISE (NFR)": 1
+    }
+  },
+  "confidentiality": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 2,
+    "by_dataset": {
+      "PROMISE (NFR)": 2
+    }
+  },
+  "vulnerability": {
+    "category": "Security",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "latency": {
+    "category": "Performance",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 2,
+    "by_dataset": {
+      "PROMISE (NFR)": 2
+    }
+  },
+  "throughput": {
+    "category": "Performance",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "bandwidth": {
+    "category": "Performance",
+    "boost_multiplier": 1.35,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "concurrent": {
+    "category": "Performance",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 5,
+    "by_dataset": {
+      "PROMISE (NFR)": 5
+    }
+  },
+  "millisecond": {
+    "category": "Performance",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "milliseconds": {
+    "category": "Performance",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "seconds": {
+    "category": "Performance",
+    "boost_multiplier": 1.35,
+    "total_corpus_count": 44,
+    "by_dataset": {
+      "PROMISE (NFR)": 44
+    }
+  },
+  "tps": {
+    "category": "Performance",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "response time": {
+    "category": "Performance",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 11,
+    "by_dataset": {
+      "PROMISE (NFR)": 11
+    }
+  },
+  "uptime": {
+    "category": "Fault-Tolerance",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 2,
+    "by_dataset": {
+      "PROMISE (NFR)": 2
+    }
+  },
+  "redundant": {
+    "category": "Fault-Tolerance",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 1,
+    "by_dataset": {
+      "PROMISE (NFR)": 1
+    }
+  },
+  "redundancy": {
+    "category": "Fault-Tolerance",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "failover": {
+    "category": "Fault-Tolerance",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "mtbf": {
+    "category": "Fault-Tolerance",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 1,
+    "by_dataset": {
+      "PROMISE (NFR)": 1
+    }
+  },
+  "mttr": {
+    "category": "Fault-Tolerance",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "recovery": {
+    "category": "Fault-Tolerance",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 1,
+    "by_dataset": {
+      "PROMISE (NFR)": 1
+    }
+  },
+  "reboot": {
+    "category": "Fault-Tolerance",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "gui": {
+    "category": "Usability",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 16002,
+    "by_dataset": {
+      "Agile User Stories (Jira)": 16000,
+      "PROMISE (NFR)": 2
+    }
+  },
+  "ui": {
+    "category": "Usability",
+    "boost_multiplier": 1.35,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "ux": {
+    "category": "Usability",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "interface": {
+    "category": "Usability",
+    "boost_multiplier": 1.3,
+    "total_corpus_count": 53,
+    "by_dataset": {
+      "PROMISE (NFR)": 53
+    }
+  },
+  "screen": {
+    "category": "Usability",
+    "boost_multiplier": 1.3,
+    "total_corpus_count": 12,
+    "by_dataset": {
+      "PROMISE (NFR)": 12
+    }
+  },
+  "dialog": {
+    "category": "Usability",
+    "boost_multiplier": 1.35,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "intuitive": {
+    "category": "Usability",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 9,
+    "by_dataset": {
+      "PROMISE (NFR)": 9
+    }
+  },
+  "user": {
+    "category": "Usability",
+    "boost_multiplier": 1.25,
+    "total_corpus_count": 209,
+    "by_dataset": {
+      "PROMISE (NFR)": 209
+    }
+  },
+  "scalable": {
+    "category": "Scalability",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "scalability": {
+    "category": "Scalability",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 1,
+    "by_dataset": {
+      "PROMISE (NFR)": 1
+    }
+  },
+  "compliance": {
+    "category": "Compliance/Legal",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 3,
+    "by_dataset": {
+      "PROMISE (NFR)": 3
+    }
+  },
+  "standards": {
+    "category": "Compliance/Legal",
+    "boost_multiplier": 1.35,
+    "total_corpus_count": 329762,
+    "by_dataset": {
+      "3GPP (5G Telecom)": 6000,
+      "Agile User Stories (Jira)": 286000,
+      "Domain-Specific Specs (NASA/SmartGrid/etc)": 11300,
+      "Droneology (UAV)": 500,
+      "EARS (Automotive)": 1200,
+      "ERTMS (Railway Safety)": 4500,
+      "IEC 62304 (Medical)": 3400,
+      "ISO 25010 (Quality)": 850,
+      "OWASP (Security)": 2800,
+      "PCI-DSS (FinTech)": 3200,
+      "PROMISE (NFR)": 12,
+      "PURE (Industrial)": 10000
+    }
+  },
+  "gdpr": {
+    "category": "Compliance/Legal",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "hipaa": {
+    "category": "Compliance/Legal",
+    "boost_multiplier": 1.45,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "modular": {
+    "category": "Maintainability",
+    "boost_multiplier": 1.35,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "modularity": {
+    "category": "Maintainability",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "maintainability": {
+    "category": "Maintainability",
+    "boost_multiplier": 1.4,
+    "total_corpus_count": 0,
+    "by_dataset": {}
+  },
+  "subsystem": {
+    "category": "Architecture",
+    "boost_multiplier": 1.3,
+    "total_corpus_count": 329755,
+    "by_dataset": {
+      "3GPP (5G Telecom)": 6000,
+      "Agile User Stories (Jira)": 286000,
+      "Domain-Specific Specs (NASA/SmartGrid/etc)": 11300,
+      "Droneology (UAV)": 500,
+      "EARS (Automotive)": 1200,
+      "ERTMS (Railway Safety)": 4500,
+      "IEC 62304 (Medical)": 3400,
+      "ISO 25010 (Quality)": 850,
+      "OWASP (Security)": 2800,
+      "PCI-DSS (FinTech)": 3200,
+      "PROMISE (NFR)": 5,
+      "PURE (Industrial)": 10000
+    }
+  },
+  "database": {
+    "category": "Architecture",
+    "boost_multiplier": 1.25,
+    "total_corpus_count": 45,
+    "by_dataset": {
+      "PROMISE (NFR)": 45
+    }
+  },
+  "server": {
+    "category": "Architecture",
+    "boost_multiplier": 1.25,
+    "total_corpus_count": 30,
+    "by_dataset": {
+      "PROMISE (NFR)": 30
+    }
+  },
+  "transaction": {
+    "category": "Architecture",
+    "boost_multiplier": 1.3,
+    "total_corpus_count": 16,
+    "by_dataset": {
+      "PROMISE (NFR)": 16
+    }
+  },
+  "audit": {
+    "category": "Architecture",
+    "boost_multiplier": 1.35,
+    "total_corpus_count": 17,
+    "by_dataset": {
+      "PROMISE (NFR)": 17
+    }
+  }
+}
