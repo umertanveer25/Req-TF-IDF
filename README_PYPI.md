@@ -1,0 +1,91 @@
+# Req-TF-IDF: Calibrated Domain-Adapted Term Weighting for Software Requirements Engineering
+
+[![PyPI Version](https://img.shields.io/pypi/v/req-tfidf.svg)](https://pypi.org/project/req-tfidf/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/umertanveer25/Req-TF-IDF/blob/main/LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+
+**Req-TF-IDF** is a fast, lightweight, domain-adapted vectorizer for **Software Requirements Engineering (RE)** and technical specification processing grounded in the international **ISO/IEC 25010 Software Product Quality Model**.
+
+Operating with **zero learnable neural weights**, Req-TF-IDF serves as a drop-in replacement for scikit-learn's `TfidfVectorizer`, running in **< 0.3 milliseconds on CPU** with an ultra-compact **180 KB memory footprint**.
+
+---
+
+## The Problem: The "IDF Paradox" & "L2 Norm Dilution"
+
+In technical specifications and software requirements, standard TF-IDF fails due to two fundamental mathematical bottlenecks:
+1. **The IDF Paradox:** Words that define Non-Functional Requirements (NFR)—such as *"latency"*, *"failover"*, *"encryption"*, and *"throughput"*—appear across almost every module. Standard TF-IDF penalizes and suppresses these critical semantic anchors as common noise.
+2. **The L2 Norm Dilution Trap:** In contractual specifications, RFC 2119 modal verbs (*"shall"*, *"must"*) appear in nearly 100% of sentences. Under Euclidean ($L_2$) vector normalization, naively boosting them causes their squared magnitude to swallow the vector norm, diluting rare quality signals.
+
+**Req-TF-IDF** resolves this by:
+- Modulating inverse document frequencies with calibrated **ISO/IEC 25010 domain priors** ($\Omega(t) \in [1.35, 1.45]$) across Security (`SE`), Performance (`PE`), Fault-Tolerance (`FT`), Usability (`US`), and Scalability (`SC`).
+- **Clamping universal modal verbs** (*"shall"*, *"must"*, *"will"*) to a strict $1.00\times$ multiplier to preserve vector norm geometry.
+- Applying **sublinear term frequency scaling** ($\text{TF}(t, d) = 1 + \log(f_{t,d})$).
+
+---
+
+## Benchmark Results (30 Repeated Stratified Splits on PROMISE NFR)
+
+Across 30 repeated stratified splits on the canonical 11-class PROMISE NFR dataset:
+- **Cost-Sensitive Linear SVM (Req-TF-IDF):** **80.32 ± 3.74% Accuracy** | **66.98 ± 6.02% Macro F1** (Standard TF-IDF: 66.79 ± 6.44%)
+- **Complement Naive Bayes (Req-TF-IDF):** **78.65 ± 3.84% Accuracy** | **64.36 ± 8.84% Macro F1** (+1.53% gain over baseline)
+- **Matches 125M Neural Transformers:** Matches 125M-parameter ReqBERT (67.27% F1 within 0.29%) at **2,700x smaller size (<180 KB)** and **50x faster speed (<0.3 ms on CPU)**.
+- **Crushes Generic BERT & CodeBERT:** Outperforms BERT-base (25.00% F1) and CodeBERT (29.01% F1) by over **+37% Macro F1**.
+
+---
+
+## Installation
+
+```bash
+pip install req-tfidf
+```
+
+---
+
+## Quickstart & Usage
+
+### 1. Basic Vectorization (Drop-in Replacement for Scikit-Learn)
+```python
+from req_tfidf import ReqTFIDFVectorizer
+
+vectorizer = ReqTFIDFVectorizer(ngram_range=(1, 2), min_df=1)
+
+requirements = [
+    "The system shall authenticate the user credentials within 200 milliseconds.",
+    "The database must encrypt all stored medical records using AES-256.",
+    "The web service should failover to redundant standby within 5 seconds of failure.",
+    "The graphical user interface must be intuitive and comply with WCAG 2.1 accessibility standards."
+]
+
+X = vectorizer.fit_transform(requirements)
+print("Extracted feature matrix shape:", X.shape)
+print("Vocabulary dimension:", len(vectorizer.get_feature_names_out()))
+```
+
+### 2. Using with Scikit-Learn Pipelines & Classifiers
+```python
+from req_tfidf import ReqTFIDFVectorizer
+from sklearn.svm import LinearSVC
+from sklearn.pipeline import Pipeline
+
+pipeline = Pipeline([
+    ('tfidf', ReqTFIDFVectorizer()),
+    ('clf', LinearSVC(class_weight='balanced'))
+])
+
+train_texts = [
+    "The system shall authenticate the user credentials within 200 milliseconds.",
+    "The database must encrypt all stored medical records using AES-256."
+]
+train_labels = ["PE", "SE"]
+
+pipeline.fit(train_texts, train_labels)
+
+test_pred = pipeline.predict(["The API must encrypt user tokens with TLS 1.3."])
+print("Predicted Quality Attribute:", test_pred)  # ['SE']
+```
+
+---
+
+## License
+
+MIT Open Source License. Maintained by Umer Tanveer.
