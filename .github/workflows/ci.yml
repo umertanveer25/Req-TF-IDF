@@ -1,0 +1,36 @@
+name: CI Test & Reproducibility Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Run Unit Tests & Benchmark Verification
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pandas scikit-learn scipy numpy
+
+      - name: Run Harvester Consistency Audit Test
+        run: python tests/test_deterministic_harvester.py
+
+      - name: Run 30-Split Benchmark Verification
+        run: python src/benchmark_30splits.py
