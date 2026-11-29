@@ -3,12 +3,18 @@
 # Req-TF-IDF
 ### A Domain-Adapted Term-Weighting Foundation Vectorizer for Software Requirements Engineering
 
-[![PyPI Version](https://img.shields.io/pypi/v/req-tfidf.svg)](https://pypi.org/project/req-tfidf/)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![PyPI Version](https://img.shields.io/pypi/v/req-tfidf.svg?color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/req-tfidf/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/req-tfidf.svg)](https://pypi.org/project/req-tfidf/)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.2%2B-orange.svg)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Target Venue](https://img.shields.io/badge/Target-IEEE%20RE%20%7C%20ICSE%202026-purple.svg)]()
 [![Status](https://img.shields.io/badge/Status-Research%20Artifact-red.svg)]()
+
+> **Req-TF-IDF is officially published and available on PyPI!**  
+> Install instantly into any Python machine learning project via:  
+> `pip install req-tfidf`  
+> Official PyPI Package Page: **[https://pypi.org/project/req-tfidf/](https://pypi.org/project/req-tfidf/)**
 
 </div>
 
@@ -163,13 +169,18 @@ python contracts/interact_fuji_testnet.py
 
 ## 5. Quickstart & Usage
 
-### Option A: Install Directly via Pip (Like SMOTE / Hugging Face)
-Anyone can install Req-TF-IDF directly into any Python project:
+### Option A: Install from PyPI (Recommended)
+Req-TF-IDF is officially published on [PyPI (Python Package Index)](https://pypi.org/project/req-tfidf/). Anyone can install it directly via:
+```bash
+pip install req-tfidf
+```
+
+### Option B: Install Latest Directly from GitHub
 ```bash
 pip install git+https://github.com/umertanveer25/Req-TF-IDF.git
 ```
 
-### Option B: Local Source Installation
+### Option C: Local Source Installation
 ```bash
 git clone https://github.com/umertanveer25/Req-TF-IDF.git
 cd Req-TF-IDF
