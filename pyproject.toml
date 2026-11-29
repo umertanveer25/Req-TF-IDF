@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "req-tfidf"
-version = "0.1.1"
+version = "1.0.0"
 authors = [
   { name = "Umer Tanveer", email = "umertanveer@example.com" }
 ]
-description = "A Domain-Adapted TF-IDF Vectorizer for Software Requirements Engineering grounded in ISO/IEC 25010"
+description = "Req-TF-IDF (V1: ISO/IEC 25010): Domain-Adapted Term-Weighting Foundation Vectorizer for Software Requirements Engineering"
 readme = "README_PYPI.md"
 license = { text = "MIT" }
 requires-python = ">=3.8"

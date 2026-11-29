@@ -1,12 +1,27 @@
-# Req-TF-IDF: Calibrated Domain-Adapted Term Weighting for Software Requirements Engineering
+# Req-TF-IDF (V1: ISO/IEC 25010)
+### Calibrated Domain-Adapted Term Weighting for Software Requirements Engineering
 
-[![PyPI Version](https://img.shields.io/pypi/v/req-tfidf.svg)](https://pypi.org/project/req-tfidf/)
+[![PyPI Version](https://img.shields.io/pypi/v/req-tfidf.svg?color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/req-tfidf/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/umertanveer25/Req-TF-IDF/blob/main/LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 
-**Req-TF-IDF** is a fast, lightweight, domain-adapted vectorizer for **Software Requirements Engineering (RE)** and technical specification processing grounded in the international **ISO/IEC 25010 Software Product Quality Model**.
+**Req-TF-IDF V1** is the foundational release of the domain-adapted vectorizer for **Software Requirements Engineering (RE)**, establishing formal grounding in the international **ISO/IEC 25010 Software Product Quality Model**.
 
 Operating with **zero learnable neural weights**, Req-TF-IDF serves as a drop-in replacement for scikit-learn's `TfidfVectorizer`, running in **< 0.3 milliseconds on CPU** with an ultra-compact **180 KB memory footprint**.
+
+---
+
+## Architecture & Versioning Roadmap
+
+Req-TF-IDF is architected as an evolving multi-standard framework. Each version introduces targeted international engineering standards while preserving backwards compatibility:
+
+* **V1 (Current Release - v1.0.0):** **ISO/IEC 25010 Software Product Quality Model**
+  * Focuses on 5 foundational non-functional dimensions: Security (`SE`), Performance (`PE`), Fault-Tolerance (`FT`), Usability (`US`), and Scalability (`SC`).
+  * Introduces the mathematical solution to the *IDF Paradox* and *L2 Norm Dilution Trap*.
+* **V2 (Roadmap):** **ISO/IEC 27001 Cybersecurity & Zero-Trust Extension**
+  * Expanded ontological vocabulary for cryptography, threat boundaries, and financial/smart contract protocols.
+* **V3 (Roadmap):** **Multi-Standard Ontological Fusion (ISO 25010 + 29148 + 26262)**
+  * Unifies functional safety (automotive/avionics), formal requirements syntax (ISO 29148), and software product quality into a single configurable vectorizer.
 
 ---
 

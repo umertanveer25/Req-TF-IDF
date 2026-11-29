@@ -1,6 +1,6 @@
 <div align="center">
 
-# Req-TF-IDF
+# Req-TF-IDF (V1: ISO/IEC 25010)
 ### A Domain-Adapted Term-Weighting Foundation Vectorizer for Software Requirements Engineering
 
 [![PyPI Version](https://img.shields.io/pypi/v/req-tfidf.svg?color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/req-tfidf/)
@@ -11,12 +11,26 @@
 [![Target Venue](https://img.shields.io/badge/Target-IEEE%20RE%20%7C%20ICSE%202026-purple.svg)]()
 [![Status](https://img.shields.io/badge/Status-Research%20Artifact-red.svg)]()
 
-> **Req-TF-IDF is officially published and available on PyPI!**  
+> **Req-TF-IDF V1 is officially published and available on PyPI!**  
 > Install instantly into any Python machine learning project via:  
 > `pip install req-tfidf`  
 > Official PyPI Package Page: **[https://pypi.org/project/req-tfidf/](https://pypi.org/project/req-tfidf/)**
 
 </div>
+
+---
+
+## Architecture & Versioning Roadmap
+
+Req-TF-IDF is architected as an evolving multi-standard framework. Each version introduces targeted international engineering standards while preserving backwards compatibility:
+
+* **V1 (Current Release - v1.0.0):** **ISO/IEC 25010 Software Product Quality Model**
+  * Focuses on 5 foundational non-functional dimensions: Security (`SE`), Performance (`PE`), Fault-Tolerance (`FT`), Usability (`US`), and Scalability (`SC`).
+  * Introduces the mathematical solution to the *IDF Paradox* and *L2 Norm Dilution Trap*.
+* **V2 (Roadmap):** **ISO/IEC 27001 Cybersecurity & Zero-Trust Extension**
+  * Expanded ontological vocabulary for cryptography, threat boundaries, and financial/smart contract protocols.
+* **V3 (Roadmap):** **Multi-Standard Ontological Fusion (ISO 25010 + 29148 + 26262)**
+  * Unifies functional safety (automotive/avionics), formal requirements syntax (ISO 29148), and software product quality into a single configurable vectorizer.
 
 ---
 
