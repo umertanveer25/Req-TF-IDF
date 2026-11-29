@@ -144,19 +144,27 @@ python contracts/interact_fuji_testnet.py
 
 ## 5. Quickstart & Usage
 
-### Installation
+### Option A: Install Directly via Pip (Like SMOTE / Hugging Face)
+Anyone can install Req-TF-IDF directly into any Python project:
+```bash
+pip install git+https://github.com/umertanveer25/Req-TF-IDF.git
+```
+
+### Option B: Local Source Installation
 ```bash
 git clone https://github.com/umertanveer25/Req-TF-IDF.git
 cd Req-TF-IDF
-pip install -r requirements.txt
+pip install -e .
 ```
 
-### Python API Example
+### Python API Example (Scikit-Learn Drop-in Replacement)
 ```python
-from src.req_tfidf import ReqTFIDFVectorizer
+from req_tfidf import ReqTFIDFVectorizer
+from sklearn.svm import LinearSVC
+from sklearn.pipeline import Pipeline
 
-# Initialize the Domain-Adapted Vectorizer
-vectorizer = ReqTFIDFVectorizer(ngram_range=(1, 2), min_df=2)
+# 1. Initialize the Domain-Adapted Vectorizer
+vectorizer = ReqTFIDFVectorizer(ngram_range=(1, 2), min_df=1)
 
 requirements = [
     "The system shall authenticate the user credentials within 200 milliseconds.",
@@ -165,9 +173,16 @@ requirements = [
     "The graphical user interface must be intuitive and comply with WCAG 2.1 accessibility standards."
 ]
 
-# Transform requirements into domain-weighted vectors
+# 2. Extract domain-weighted vectors
 X = vectorizer.fit_transform(requirements)
 print("Extracted feature matrix shape:", X.shape)
+
+# 3. Use in any standard Scikit-Learn Pipeline
+pipeline = Pipeline([
+    ('tfidf', ReqTFIDFVectorizer()),
+    ('clf', LinearSVC(class_weight='balanced'))
+])
+```
 print("Feature dimension:", len(vectorizer.get_feature_names_out()))
 ```
 

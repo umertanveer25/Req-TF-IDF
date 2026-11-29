@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "req-tfidf"
+version = "0.1.0"
+authors = [
+  { name = "Umer Tanveer", email = "umertanveer@example.com" }
+]
+description = "A Domain-Adapted TF-IDF Vectorizer for Software Requirements Engineering grounded in ISO/IEC 25010"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Text Processing :: Linguistic"
+]
+dependencies = [
+    "scikit-learn>=1.2.0",
+    "numpy>=1.22.0",
+    "scipy>=1.9.0"
+]
+
+[project.urls]
+"Homepage" = "https://github.com/umertanveer25/Req-TF-IDF"
+"Repository" = "https://github.com/umertanveer25/Req-TF-IDF.git"
+"Bug Tracker" = "https://github.com/umertanveer25/Req-TF-IDF/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "req_tfidf*"]
