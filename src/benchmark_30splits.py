@@ -13,10 +13,16 @@ from sklearn.ensemble import RandomForestClassifier
 from req_tfidf import ReqTFIDFVectorizer
 
 def load_promise_nfr():
-    url = "https://raw.githubusercontent.com/AleksandarMitrevski/se-requirements-classification/master/0-datasets/PROMISE_exp/PROMISE_exp.arff"
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        raw_content = resp.read().decode("latin1")
+    local_path = r"C:\Users\umert\.gemini\antigravity\scratch\software_requirement_datasets\02_PROMISE_NFR_Dataset\PROMISE_exp.arff"
+    raw_content = None
+    if os.path.exists(local_path):
+        with open(local_path, "r", encoding="latin1") as f:
+            raw_content = f.read()
+    else:
+        url = "https://raw.githubusercontent.com/AleksandarMitrevski/se-requirements-classification/master/0-datasets/PROMISE_exp/PROMISE_exp.arff"
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            raw_content = resp.read().decode("latin1")
     data_section = re.split(r'@data', raw_content, flags=re.IGNORECASE)[1].strip()
     records = []
     for line in data_section.split("\n"):
