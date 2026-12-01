@@ -38,3 +38,9 @@ ENV/
 *.joblib
 *.npz
 *.tar.gz
+
+# Local data and scratch
+data/
+uv.lock
+Academic_CV*
+make_docx.py

@@ -15,7 +15,7 @@ Operating with **zero learnable neural weights**, Req-TF-IDF serves as a drop-in
 
 Req-TF-IDF is architected as an evolving multi-standard framework. Each version introduces targeted international engineering standards while preserving backwards compatibility:
 
-* **V1 (Current Release - v1.0.0):** **ISO/IEC 25010 Software Product Quality Model**
+* **V1 (Current Release - v1.0.1):** **ISO/IEC 25010 Software Product Quality Model**
   * Focuses on 5 foundational non-functional dimensions: Security (`SE`), Performance (`PE`), Fault-Tolerance (`FT`), Usability (`US`), and Scalability (`SC`).
   * Introduces the mathematical solution to the *IDF Paradox* and *L2 Norm Dilution Trap*.
 * **V2 (Roadmap):** **ISO/IEC 27001 Cybersecurity & Zero-Trust Extension**
@@ -32,8 +32,8 @@ In technical specifications and software requirements, standard TF-IDF fails due
 2. **The L2 Norm Dilution Trap:** In contractual specifications, RFC 2119 modal verbs (*"shall"*, *"must"*) appear in nearly 100% of sentences. Under Euclidean ($L_2$) vector normalization, naively boosting them causes their squared magnitude to swallow the vector norm, diluting rare quality signals.
 
 **Req-TF-IDF** resolves this by:
-- Modulating inverse document frequencies with calibrated **ISO/IEC 25010 domain priors** ($\Omega(t) \in [1.35, 1.45]$) across Security (`SE`), Performance (`PE`), Fault-Tolerance (`FT`), Usability (`US`), and Scalability (`SC`).
-- **Clamping universal modal verbs** (*"shall"*, *"must"*, *"will"*) to a strict $1.00\times$ multiplier to preserve vector norm geometry.
+- Modulating inverse document frequencies with calibrated **ISO/IEC 25010 domain priors** ($\Psi(t) \in [1.30, 1.45]$) across Security (`SE`), Performance (`PE`), Fault-Tolerance (`FT`), Usability (`US`), and Scalability (`SC`).
+- Applying **configurable modal-verb dampening** (`dampen_modals=True`, scaling *"shall"*, *"must"* to $0.85\times$) to prevent grammatical boilerplate from dominating the $L_2$ vector space.
 - Applying **sublinear term frequency scaling** ($\text{TF}(t, d) = 1 + \log(f_{t,d})$).
 
 ### Mathematical Verification: Standard TF-IDF vs. Req-TF-IDF Weights

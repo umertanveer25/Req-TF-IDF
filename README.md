@@ -42,7 +42,7 @@ In modern Software Requirements Engineering (RE), automated classification and a
 2. **The L2 Norm Dilution Trap:** Naively boosting frequent modal verbs (*"shall"*, *"must"*) introduces severe vector distortion. Because documents are normalized to the unit sphere ($\|\mathbf{x}\|_2 = 1$), over-weighting universal modal verbs causes their squared magnitude to swallow the vector norm, shrinking and suppressing rare, safety-critical quality attributes.
 3. **The Heavy Compute Overhead of Deep Language Models:** While deep neural transformers (such as BERT and RoBERTa) achieve strong semantic clustering, they require multi-gigabyte GPU memory, run at 10–25 milliseconds per requirement, and present black-box latent vectors that cannot be inspected by requirements safety auditors.
 
-**Req-TF-IDF** resolves these challenges. By formulating calibrated domain priors grounded in the **ISO/IEC 25010 Software Product Quality Model**, Req-TF-IDF amplifies class-discriminative technical terminology while neutralizing universal modal dilation. Across **30 repeated stratified splits** on the canonical 11-class PROMISE NFR benchmark, Req-TF-IDF consistently outperforms standard TF-IDF across all classifier heads (**80.32% Accuracy**, **66.98% Macro F1** on Linear SVM, and a **+1.53% surge on Complement Naive Bayes**)—achieving performance comparable to 125M-parameter neural encoders at **2,700x smaller size** and **sub-millisecond CPU speed**.
+**Req-TF-IDF** resolves these challenges. By formulating calibrated domain priors grounded in the **ISO/IEC 25010 Software Product Quality Model** (supplemented by standard requirements engineering taxonomies such as Volere), Req-TF-IDF provides the first dedicated, open-source Python package on PyPI embedding software quality priors and configurable modal-verb dampening directly into an extensible Scikit-Learn vectorizer. Across **30 repeated stratified splits** on the canonical 11-class PROMISE NFR benchmark, Req-TF-IDF consistently outperforms standard TF-IDF across all classifier heads (**80.32% Accuracy**, **66.98% Macro F1** on Linear SVM, and a **+1.53% surge on Complement Naive Bayes**)—achieving competitive performance at **2,700x smaller size** and **sub-millisecond CPU speed** (<0.3 ms).
 
 ---
 
@@ -57,7 +57,7 @@ The end-to-end framework of Req-TF-IDF consists of four transparent stages:
 |                                                                                                 |
 |   [Stage 1: Multi-Suite Domain Corpus]                                                          |
 |       --> 26 Canonical RE Suites (PURE, PROMISE, Agile User Stories, NASA, Jira, EARS)          |
-|       --> 165,324 - 345,492 Harvested Software Requirements (16.2 MB text)                      |
+|       --> 330,718 Verified Deduplicated Software Requirements (100% Deterministic Harvester)    |
 |                                                                                                 |
 |   [Stage 2: ISO/IEC 25010 Quality Model Domain Priors]                                          |
 |       --> Security (SE):       encrypt, aes, rbac, authentication, unauthorized, ssl            |
@@ -209,9 +209,9 @@ To ensure strict scientific reproducibility and eliminate split bias, Req-TF-IDF
 | `ReqBERT-Foundation` | Domain-Adapted Transformer (DAPT) | 125M | 498 MB | ~12 ms (GPU) | 82.81% | 67.27% |
 
 #### Key Takeaways:
-1. **Outperforms General and Code Language Models:** Standard general BERT (65.62%) and CodeBERT (68.23%) struggle with software specification semantics. Req-TF-IDF outperforms both by over **+12% accuracy** and **+37% Macro F1**.
-2. **Within 0.29% of 125M-Parameter ReqBERT:** Req-TF-IDF reaches **66.98% Macro F1**, virtually matching the deep learning state-of-the-art (ReqBERT: 67.27%) while being **2,700x smaller** and running on any standard CPU.
-3. **100% Explainable & Auditable:** Unlike black-box neural attention heads, every single feature weight in Req-TF-IDF is fully inspectable, fulfilling regulatory requirements for safety-critical systems auditing.
+1. **Competitive with Fine-Tuned Domain Transformers:** On cost-sensitive classification, Req-TF-IDF reaches **66.98% Macro F1**, performing within 0.29% of domain-adapted ReqBERT (67.27%) while being **2,700x smaller** (<180 KB) and running at sub-millisecond CPU latency (<0.3 ms).
+2. **Robustness on Imbalanced Software Requirements:** Standard general transformers (BERT-base: 25.00% Macro F1, RoBERTa: 41.10% Macro F1) evaluated under unweighted cross-entropy collapse onto majority classes on PROMISE NFR (classes ranging from 15 to 255 samples). Req-TF-IDF provides a robust, class-balanced linear representation that prevents minority class erasure.
+3. **100% Explainable & Auditable:** Unlike black-box neural attention weights, every single feature weight in Req-TF-IDF is fully inspectable and mathematically bounded, fulfilling regulatory requirements for safety-critical systems auditing.
 
 ---
 
