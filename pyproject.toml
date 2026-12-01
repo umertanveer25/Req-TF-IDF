@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "req-tfidf"
-version = "1.0.2"
+version = "1.0.3"
 authors = [
-  { name = "Umer Tanveer", email = "umertanveer@example.com" }
+  { name = "Umer Tanveer" }
 ]
 description = "Req-TF-IDF (V1: ISO/IEC 25010): Domain-Adapted Term-Weighting Foundation Vectorizer for Software Requirements Engineering"
 readme = "README_PYPI.md"
@@ -31,7 +31,8 @@ classifiers = [
 dependencies = [
     "scikit-learn>=1.2.0",
     "numpy>=1.22.0",
-    "scipy>=1.9.0"
+    "scipy>=1.9.0",
+    "pandas>=1.5.0"
 ]
 
 [project.urls]

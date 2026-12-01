@@ -26,7 +26,10 @@ from req_tfidf import (
 
 
 def test_version_and_dictionaries():
-    assert __version__ == "1.0.2", f"Expected 1.0.2, got {__version__}"
+    assert __version__ == "1.0.3", f"Expected 1.0.3, got {__version__}"
+    import req_tfidf
+    assert hasattr(req_tfidf, "RobustCorpusHarvester")
+    assert hasattr(req_tfidf, "RequirementsHarvester")
     assert len(ISO_IEC_25010_PRIORS) == 45
     assert len(PURE_RE_150_PRIORS) == 150, f"Expected 150 default Pure-RE priors, got {len(PURE_RE_150_PRIORS)}"
     assert len(PURE_RE_600_PRIORS) == 600, f"Expected 600 extended Pure-RE priors, got {len(PURE_RE_600_PRIORS)}"
@@ -101,4 +104,4 @@ if __name__ == "__main__":
     test_version_and_dictionaries()
     test_structural_gating_and_sanitization()
     test_sklearn_pipeline_and_pickling()
-    print("\nALL V1.0.2 VERIFICATION TESTS PASSED!")
+    print("\nALL V1.0.3 VERIFICATION TESTS PASSED!")

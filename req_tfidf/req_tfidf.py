@@ -89,7 +89,7 @@ def augment_re_structural_tokens(text: str) -> str:
 
 class ReqTFIDFVectorizer(BaseEstimator, TransformerMixin):
     """
-    ReqTF-IDF (v1.0.2): Domain-Adapted Term-Weighting Vectorizer for Software Requirements Engineering.
+    ReqTF-IDF (v1.0.3): Domain-Adapted Term-Weighting Vectorizer for Software Requirements Engineering.
 
     Combines:
     1. Deterministic 150-term default Pure-RE priors (PURE_RE_150_PRIORS: 45 core ISO/IEC 25010:2023 + Volere

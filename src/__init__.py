@@ -6,11 +6,8 @@ from .req_tfidf import (
     DEFAULT_MODAL_PRIORS,
     augment_re_structural_tokens,
 )
-from .corpus_harvester import RobustCorpusHarvester
 
-RequirementsHarvester = RobustCorpusHarvester
-
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 __all__ = [
     "ReqTFIDFVectorizer",
     "PURE_RE_150_PRIORS",
@@ -21,3 +18,14 @@ __all__ = [
     "RobustCorpusHarvester",
     "RequirementsHarvester",
 ]
+
+
+def __getattr__(name: str):
+    if name in ("RobustCorpusHarvester", "RequirementsHarvester"):
+        from .corpus_harvester import RobustCorpusHarvester
+        return RobustCorpusHarvester
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__():
+    return sorted(list(globals().keys()) + ["RobustCorpusHarvester", "RequirementsHarvester"])

@@ -37,7 +37,20 @@ logging.basicConfig(
 )
 logger = logging.getLogger("CorpusHarvester")
 
-DEFAULT_LOCAL_DATASETS_DIR = r"C:\Users\umert\.gemini\antigravity\scratch\software_requirement_datasets"
+def _default_datasets_dir() -> str:
+    """Resolve datasets directory via env var, cwd, or sibling directory without hardcoded user paths."""
+    env_dir = os.environ.get("REQ_TFIDF_DATASETS_DIR")
+    if env_dir:
+        return env_dir
+    cwd_dir = os.path.join(os.getcwd(), "software_requirement_datasets")
+    if os.path.isdir(cwd_dir):
+        return cwd_dir
+    return os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "..", "software_requirement_datasets")
+    )
+
+
+DEFAULT_LOCAL_DATASETS_DIR = _default_datasets_dir()
 
 # 26 Verified Real Open-Source Software Engineering & Requirements Datasets
 CANONICAL_26_SUITES = [

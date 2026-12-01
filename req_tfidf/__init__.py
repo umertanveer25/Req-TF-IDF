@@ -10,12 +10,8 @@ from .req_tfidf import (
     DEFAULT_MODAL_PRIORS,
     augment_re_structural_tokens,
 )
-from .corpus_harvester import RobustCorpusHarvester
 
-# Convenient alias
-RequirementsHarvester = RobustCorpusHarvester
-
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 __author__ = "Umer Tanveer"
 __license__ = "MIT"
 
@@ -29,3 +25,15 @@ __all__ = [
     "RobustCorpusHarvester",
     "RequirementsHarvester",
 ]
+
+
+def __getattr__(name: str):
+    """Lazily load corpus harvester utilities so vectorizer imports stay lightweight."""
+    if name in ("RobustCorpusHarvester", "RequirementsHarvester"):
+        from .corpus_harvester import RobustCorpusHarvester
+        return RobustCorpusHarvester
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__():
+    return sorted(list(globals().keys()) + ["RobustCorpusHarvester", "RequirementsHarvester"])

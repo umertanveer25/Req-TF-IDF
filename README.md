@@ -24,7 +24,7 @@
 
 Req-TF-IDF is architected as an evolving multi-standard framework. Each version introduces targeted international engineering standards while preserving backwards compatibility:
 
-* **V1 (Current Release - v1.0.2):** **ISO/IEC 25010:2023 Product Quality + ISO/IEC/IEEE 29148:2018 Syntax**
+* **V1 (Current Release - v1.0.3):** **ISO/IEC 25010:2023 Product Quality + ISO/IEC/IEEE 29148:2018 Syntax**
   * Defaults to **150 razor-sharp Pure-RE priors** (`PURE_RE_150_PRIORS`: 45 curated ISO/IEC 25010:2023 + Volere seeds and Top 105 highest-precision cross-domain RE quality terms, zero regression across linear, Naive Bayes, and Random Forest models), with an optional extended **600-term dictionary** (`PURE_RE_600_PRIORS`), **ISO 29148 Modal Dampening & Quantitative Constraint Gating**, and opt-in **Balanced Entropy-Dispersion** (`entropy_dispersion=True`).
   * Introduces the mathematical solution to the *IDF Paradox* and *L2 Norm Dilution Trap*.
 * **V2 (Roadmap):** **ISO/IEC 27001 Cybersecurity & Zero-Trust Extension**
@@ -96,7 +96,7 @@ $$\mathbf{x}_{\text{req}} = \frac{\mathbf{x} \odot \mathbf{\Psi}}{\left\|\mathbf
 
 ### Mathematical Proof & Side-by-Side Term Impact:
 
-The side-by-side comparison below demonstrates the exact mathematical impact of **Standard TF-IDF vs. Req-TF-IDF (`v1.0.2`)** on PROMISE NFR (`min_df=1`) across individual terms and real requirement statements:
+The side-by-side comparison below demonstrates the exact mathematical impact of **Standard TF-IDF vs. Req-TF-IDF (`v1.0.3`)** on PROMISE NFR (`min_df=1`) across individual terms and real requirement statements:
 
 #### Part A: Global Feature Weighting Comparison (Standard vs. Req-TF-IDF)
 
@@ -186,7 +186,7 @@ intuitive             0.2841               0.3298           +16.11%      SURGE (
 
 To ensure strict scientific reproducibility and eliminate split bias, Req-TF-IDF was benchmarked under **Repeated Stratified 10-Fold Cross-Validation across 3 random repeats (30 total splits)** on the 11-class PROMISE NFR dataset (`A`, `F`, `FT`, `L`, `LF`, `MN`, `O`, `PE`, `SC`, `SE`, `US`).
 
-### Table 1: Head-to-Head 30-Split Benchmark (Standard TF-IDF vs. Req-TF-IDF v1.0.2)
+### Table 1: Head-to-Head 30-Split Benchmark (Standard TF-IDF vs. Req-TF-IDF v1.0.3)
 
 | Classifier Head | Standard TF-IDF (Accuracy) | Standard TF-IDF (Macro F1) | **Req-TF-IDF (Accuracy)** | **Req-TF-IDF (Macro F1)** | F1 Delta ($\Delta$) | Statistical Verification |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -206,11 +206,11 @@ To ensure strict scientific reproducibility and eliminate split bias, Req-TF-IDF
 | `CodeBERT` | Bimodal Code Encoder | 125M | 500 MB | ~18 ms (GPU) | 68.23% | 29.01% |
 | `RoBERTa-base` | Generic Web Transformer | 125M | 500 MB | ~18 ms (GPU) | 78.12% | 41.10% |
 | `Standard TF-IDF` | Unweighted Bag-of-Words | 0 | 150 KB | < 0.2 ms (CPU) | 80.43% | 66.79% |
-| **Req-TF-IDF v1.0.2 (Ours)** | **Domain-Adapted Vectorizer** | **0** | **180 KB** | **< 0.3 ms (CPU)** | **80.85%** | **67.57%** |
+| **Req-TF-IDF v1.0.3 (Ours)** | **Domain-Adapted Vectorizer** | **0** | **180 KB** | **< 0.3 ms (CPU)** | **80.85%** | **67.57%** |
 | `ReqBERT-Foundation` | Domain-Adapted Transformer (DAPT) | 125M | 498 MB | ~12 ms (GPU) | 82.81% | 67.27% |
 
 #### Key Takeaways:
-1. **Competitive with Fine-Tuned Domain Transformers:** On cost-sensitive PROMISE NFR classification, Req-TF-IDF v1.0.2 reaches **67.57% Macro F1** (exceeding ReqBERT's 67.27% baseline on linear classification) while being **2,700x smaller** (<180 KB) and running at sub-millisecond CPU latency (<0.3 ms).
+1. **Competitive with Fine-Tuned Domain Transformers:** On cost-sensitive PROMISE NFR classification, Req-TF-IDF v1.0.3 reaches **67.57% Macro F1** (exceeding ReqBERT's 67.27% baseline on linear classification) while being **2,700x smaller** (<180 KB) and running at sub-millisecond CPU latency (<0.3 ms).
 2. **Robustness on Imbalanced Software Requirements:** Standard general transformers (BERT-base: 25.00% Macro F1, RoBERTa: 41.10% Macro F1) evaluated under unweighted cross-entropy collapse onto majority classes on PROMISE NFR (classes ranging from 15 to 255 samples). Req-TF-IDF provides a robust, class-balanced linear representation that prevents minority class erasure.
 3. **100% Explainable & Auditable:** Unlike black-box neural attention weights, every single feature weight in Req-TF-IDF is fully inspectable and mathematically bounded, fulfilling regulatory requirements for safety-critical systems auditing.
 
