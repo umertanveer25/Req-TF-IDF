@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/umertanveer25/Req-TF-IDF/blob/main/LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 
-**Req-TF-IDF V1 (`v1.1.0`)** is the first dedicated open-source Python vectorizer for **Software Requirements Engineering (RE)** embedding calibrated **ISO/IEC 25010:2023** product quality priors *(Security, Performance Efficiency, Reliability, Safety, Interaction Capability, Flexibility, Maintainability — supplemented by Volere regulatory compliance)* alongside **ISO/IEC/IEEE 29148:2018** modal dampening and structural quantitative gating.
+**Req-TF-IDF V1 (`v1.1.1`)** is the first dedicated open-source Python vectorizer for **Software Requirements Engineering (RE)** embedding calibrated **ISO/IEC 25010:2023** product quality priors *(Security, Performance Efficiency, Reliability, Safety, Interaction Capability, Flexibility, Maintainability — supplemented by Volere regulatory compliance)* alongside **ISO/IEC/IEEE 29148:2018** modal dampening and structural quantitative gating.
 
 Operating with **zero learnable neural weights**, Req-TF-IDF serves as a drop-in replacement for scikit-learn's `TfidfVectorizer`, running in **< 0.3 milliseconds on CPU** with an ultra-compact **180 KB memory footprint**.
 
@@ -15,7 +15,7 @@ Operating with **zero learnable neural weights**, Req-TF-IDF serves as a drop-in
 
 Req-TF-IDF is architected as an evolving multi-standard framework. Each version introduces targeted international engineering standards while preserving backwards compatibility:
 
-* **V1 (Current Release - v1.1.0):** **ISO/IEC 25010:2023 Product Quality + ISO/IEC/IEEE 29148:2018 Syntax**
+* **V1 (Current Release - v1.1.1):** **ISO/IEC 25010:2023 Product Quality + ISO/IEC/IEEE 29148:2018 Syntax**
   * Defaults to **150 deterministic Pure-RE priors** (`PURE_RE_150_PRIORS`: 45 curated ISO/IEC 25010:2023 + Volere seeds and Top 105 cross-domain RE quality terms, zero regression across all classifiers), with an optional extended **600-term dictionary** (`PURE_RE_600_PRIORS`), **ISO 29148 Modal Dampening & Quantitative Constraint Gating**, and opt-in **Balanced Entropy-Dispersion** (`entropy_dispersion=True`).
   * Introduces the mathematical solution to the *IDF Paradox* and *L2 Norm Dilution Trap*.
 * **V2 (Roadmap):** **ISO/IEC 27001 Cybersecurity & Zero-Trust Extension**
@@ -29,20 +29,20 @@ Req-TF-IDF is architected as an evolving multi-standard framework. Each version 
 
 In technical specifications and software requirements, standard TF-IDF fails due to two fundamental mathematical bottlenecks:
 1. **The IDF Paradox:** Words that define Non-Functional Requirements (NFR)—such as *"latency"*, *"failover"*, *"encryption"*, and *"throughput"*—appear across almost every module. Standard TF-IDF penalizes and suppresses these critical semantic anchors as common noise.
-2. **The L2 Norm Dilution Trap:** In contractual specifications, ISO/IEC/IEEE 29148 & RFC 2119 modal verbs (*"shall"*, *"must"*) appear in nearly 100% of sentences. Under Euclidean ($L_2$) vector normalization, over-weighting them causes their squared magnitude to swallow the vector norm, diluting rare quality signals.
+2. **The L2 Norm Dilution Trap:** In contractual specifications, ISO/IEC/IEEE 29148 & RFC 2119 modal verbs (*"shall"*, *"must"*) appear in nearly 100% of sentences. Under Euclidean (`L₂`, `‖x‖₂ = 1`) vector normalization, over-weighting them causes their squared magnitude to swallow the vector norm, diluting rare quality signals.
 
-**Req-TF-IDF (`v1.1.0`)** resolves this by:
-- Modulating inverse document frequencies with calibrated **ISO/IEC 25010:2023 product quality priors** ($\Psi(t) \in [1.30, 1.45]$ across curated seeds; $[1.24, 1.30]$ across 105/555 Pure-RE learned terms).
-- Applying **explicit modal-verb dampening** (`dampen_modals=True`, scaling *"shall"*, *"must"* to $0.85\times$, and *"will"*, *"should"*, *"system"* to $0.90\times$) alongside quantitative bound gating (`< 200 ms`, `99.99%`).
-- Applying **sublinear term frequency scaling** ($\text{TF}(t, d) = 1 + \log(f_{t,d})$).
+**Req-TF-IDF (`v1.1.1`)** resolves this by:
+- Modulating inverse document frequencies with calibrated **ISO/IEC 25010:2023 product quality priors** (`Ψ(t) ∈ [1.30, 1.45]` across curated seeds; `[1.24, 1.30]` across 105/555 Pure-RE learned terms).
+- Applying **explicit modal-verb dampening** (`dampen_modals=True`, scaling *"shall"*, *"must"* to **`0.85×`**, and *"will"*, *"should"*, *"system"* to **`0.90×`**) alongside quantitative bound gating (`< 200 ms`, `99.99%`).
+- Applying **sublinear term frequency scaling** (`TF(t, d) = 1 + log(f(t, d))`).
 
 ### Mathematical Verification: Standard TF-IDF vs. Req-TF-IDF Weights
 
-The side-by-side comparison below demonstrates the exact mathematical impact of **Standard TF-IDF vs. Req-TF-IDF (`v1.1.0`)** on PROMISE NFR (`min_df=1`) across individual terms and real requirement statements:
+The side-by-side comparison below demonstrates the exact mathematical impact of **Standard TF-IDF vs. Req-TF-IDF (`v1.1.1`)** on PROMISE NFR (`min_df=1`) across individual terms and real requirement statements:
 
 #### Part A: Global Feature Weighting Comparison (Standard vs. Req-TF-IDF)
 
-| Term | Standard Mapping (ISO/IEC 25010:2023 / 29148) | Standard TF-IDF Weight | **Req-TF-IDF Weight** | Delta ($\Delta$) | Gain (%) | Prior Factor | Vectorizer Action |
+| Term | Standard Mapping (ISO/IEC 25010:2023 / 29148) | Standard TF-IDF Weight | **Req-TF-IDF Weight** | Delta (`Δ`) | Gain (%) | Prior Factor | Vectorizer Action |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **`uptime`** | Reliability (Availability) / Safety | 6.7662 | **9.8110** | **+3.0448** | **+45.0%** | `1.45x` | **Amplified (Safety-Critical)** |
 | **`mtbf`** | Reliability (Fault Tolerance) | 7.1717 | **10.3990** | **+3.2273** | **+45.0%** | `1.45x` | **Amplified (Safety-Critical)** |
@@ -75,9 +75,9 @@ The side-by-side comparison below demonstrates the exact mathematical impact of 
 
 ---
 
-#### Part B: Real-World Requirement Sentences ($L_2$ Vector Norm Shift)
+#### Part B: Real-World Requirement Sentences (`L₂` Vector Norm Shift)
 
-When document feature vectors are projected onto the Euclidean unit hypersphere ($\|\mathbf{x}\|_2 = 1$), Req-TF-IDF exhibits a dual-action mechanism: **amplifying discriminative ISO/IEC 25010:2023 quality anchors while explicitly dampening ISO 29148 syntactic boilerplate**:
+When document feature vectors are projected onto the Euclidean unit hypersphere (`‖x‖₂ = 1`), Req-TF-IDF exhibits a dual-action mechanism: **amplifying discriminative ISO/IEC 25010:2023 quality anchors while explicitly dampening ISO 29148 syntactic boilerplate**:
 
 ```
 [Requirement 1: Security Specification]
@@ -108,7 +108,7 @@ latency               0.3871               0.4472           +15.51%      SURGE (
 
 ---
 
-## Empirical Validation & Performance (`v1.1.0`)
+## Empirical Validation & Performance (`v1.1.1`)
 
 Req-TF-IDF is a **general-purpose vectorizer** designed to process software specifications, Jira issues, GitHub pull requests, or agile user stories.
 
@@ -153,7 +153,7 @@ from sklearn.svm import LinearSVC
 from sklearn.pipeline import Pipeline
 
 pipeline = Pipeline([
-    ('tfidf', SoftwareReqVectorizer()),
+    ('tfidf', SoftwareReqVectorizer(min_df=1)),
     ('clf', LinearSVC(class_weight='balanced'))
 ])
 

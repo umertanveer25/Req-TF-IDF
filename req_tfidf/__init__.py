@@ -12,7 +12,7 @@ from .req_tfidf import (
     augment_re_structural_tokens,
 )
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __author__ = "Umer Tanveer"
 __license__ = "MIT"
 

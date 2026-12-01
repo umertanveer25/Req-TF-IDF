@@ -8,7 +8,7 @@ from .req_tfidf import (
     augment_re_structural_tokens,
 )
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __all__ = [
     "SoftwareReqVectorizer",
     "ReqTFIDFVectorizer",

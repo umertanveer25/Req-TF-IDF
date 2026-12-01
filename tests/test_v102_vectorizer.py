@@ -28,7 +28,7 @@ from req_tfidf import (
 
 
 def test_version_and_dictionaries():
-    assert __version__ == "1.1.0", f"Expected 1.1.0, got {__version__}"
+    assert __version__ == "1.1.1", f"Expected 1.1.1, got {__version__}"
     assert issubclass(SoftwareReqVectorizer, ReqTFIDFVectorizer)
     import req_tfidf
     assert hasattr(req_tfidf, "RobustCorpusHarvester")
@@ -112,4 +112,4 @@ if __name__ == "__main__":
     test_version_and_dictionaries()
     test_structural_gating_and_sanitization()
     test_sklearn_pipeline_and_pickling()
-    print("\nALL V1.1.0 VERIFICATION TESTS PASSED!")
+    print("\nALL V1.1.1 VERIFICATION TESTS PASSED!")
