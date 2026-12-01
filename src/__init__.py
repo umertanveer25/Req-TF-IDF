@@ -1,5 +1,6 @@
 from .req_tfidf import (
     ReqTFIDFVectorizer,
+    SoftwareReqVectorizer,
     PURE_RE_150_PRIORS,
     PURE_RE_600_PRIORS,
     ISO_IEC_25010_PRIORS,
@@ -7,8 +8,9 @@ from .req_tfidf import (
     augment_re_structural_tokens,
 )
 
-__version__ = "1.0.3"
+__version__ = "1.1.0"
 __all__ = [
+    "SoftwareReqVectorizer",
     "ReqTFIDFVectorizer",
     "PURE_RE_150_PRIORS",
     "PURE_RE_600_PRIORS",

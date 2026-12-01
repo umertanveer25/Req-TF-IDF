@@ -12,10 +12,12 @@ import json
 import hashlib
 import joblib
 import numpy as np
+from sklearn.base import clone
 from sklearn.pipeline import Pipeline
 from sklearn.svm import SVC
 from req_tfidf import (
     __version__,
+    SoftwareReqVectorizer,
     ReqTFIDFVectorizer,
     PURE_RE_150_PRIORS,
     PURE_RE_600_PRIORS,
@@ -26,7 +28,8 @@ from req_tfidf import (
 
 
 def test_version_and_dictionaries():
-    assert __version__ == "1.0.3", f"Expected 1.0.3, got {__version__}"
+    assert __version__ == "1.1.0", f"Expected 1.1.0, got {__version__}"
+    assert issubclass(SoftwareReqVectorizer, ReqTFIDFVectorizer)
     import req_tfidf
     assert hasattr(req_tfidf, "RobustCorpusHarvester")
     assert hasattr(req_tfidf, "RequirementsHarvester")
@@ -97,11 +100,16 @@ def test_sklearn_pipeline_and_pickling():
     vec_unsup = ReqTFIDFVectorizer(min_df=1).fit(docs)
     X_unsup = vec_unsup.transform(docs)
     assert np.allclose(np.linalg.norm(X_unsup.toarray(), axis=1), 1.0)
-    print("✔ Scikit-Learn Pipeline, joblib serialization, and L2 norm checks passed.")
+
+    sw_vec = clone(SoftwareReqVectorizer(min_df=1))
+    assert isinstance(sw_vec, SoftwareReqVectorizer)
+    X_sw = sw_vec.fit_transform(docs)
+    assert np.allclose(X_sw.toarray(), X_unsup.toarray())
+    print("✔ Scikit-Learn Pipeline, clone, joblib serialization, SoftwareReqVectorizer, and L2 norm checks passed.")
 
 
 if __name__ == "__main__":
     test_version_and_dictionaries()
     test_structural_gating_and_sanitization()
     test_sklearn_pipeline_and_pickling()
-    print("\nALL V1.0.3 VERIFICATION TESTS PASSED!")
+    print("\nALL V1.1.0 VERIFICATION TESTS PASSED!")
