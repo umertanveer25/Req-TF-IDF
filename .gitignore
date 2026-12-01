@@ -40,7 +40,7 @@ ENV/
 *.tar.gz
 
 # Local data and scratch
-data/
+/data/
 uv.lock
 Academic_CV*
 make_docx.py

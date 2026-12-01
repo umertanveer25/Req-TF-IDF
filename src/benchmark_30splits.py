@@ -52,7 +52,7 @@ def evaluate_vectorizer(vectorizer_factory, df):
         X_tr_raw = df.iloc[tr]["RequirementText"].tolist()
         X_te_raw = df.iloc[te]["RequirementText"].tolist()
         vec = vectorizer_factory()
-        X_tr = vec.fit_transform(X_tr_raw)
+        X_tr = vec.fit_transform(X_tr_raw, y[tr])
         X_te = vec.transform(X_te_raw)
         for name, fn in models.items():
             clf = fn()
@@ -77,5 +77,7 @@ if __name__ == "__main__":
     print("Evaluating ReqTF-IDF across 30 splits...")
     df_req = evaluate_vectorizer(lambda: ReqTFIDFVectorizer(min_df=2, ngram_range=(1, 2), sublinear_tf=True), df)
     df_res = pd.merge(df_std, df_req, on="Classifier", suffixes=(" [Standard]", " [ReqTF-IDF]"))
+    out_csv = os.path.join(os.path.dirname(__file__), "..", "results", "benchmark_30splits_comparison.csv")
+    df_res.to_csv(out_csv, index=False)
     print("\nBenchmark Summary:")
     print(df_res.to_string(index=False))

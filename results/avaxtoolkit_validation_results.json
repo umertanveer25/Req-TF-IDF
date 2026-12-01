@@ -76,6 +76,36 @@
       "term": "ui and",
       "boost": 1.35,
       "calibrated_req_idf": 3.2214973875118527
+    },
+    {
+      "term": "encrypted",
+      "boost": 1.2904,
+      "calibrated_req_idf": 3.079274243589107
+    },
+    {
+      "term": "and encrypted",
+      "boost": 1.2904,
+      "calibrated_req_idf": 3.079274243589107
+    },
+    {
+      "term": "encrypted keystore",
+      "boost": 1.2904,
+      "calibrated_req_idf": 3.079274243589107
+    },
+    {
+      "term": "recovery",
+      "boost": 1.2569,
+      "calibrated_req_idf": 2.9993333824915904
+    },
+    {
+      "term": "tracking recovery",
+      "boost": 1.2569,
+      "calibrated_req_idf": 2.9993333824915904
+    },
+    {
+      "term": "recovery estimates",
+      "boost": 1.2569,
+      "calibrated_req_idf": 2.9993333824915904
     }
   ],
   "specifications": [

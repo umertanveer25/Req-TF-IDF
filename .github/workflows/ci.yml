@@ -29,6 +29,9 @@ jobs:
           pip install -e .
           pip install pandas scikit-learn scipy numpy
 
+      - name: Run v1.0.2 Vectorizer Unit Tests
+        run: python tests/test_v102_vectorizer.py
+
       - name: Run Harvester Consistency Audit Test
         run: python tests/test_deterministic_harvester.py
 

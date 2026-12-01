@@ -1,11 +1,11 @@
-# Req-TF-IDF (V1: ISO/IEC 25010)
+# Req-TF-IDF (V1: ISO/IEC 25010:2023 & ISO/IEC/IEEE 29148:2018)
 ### Calibrated Domain-Adapted Term Weighting for Software Requirements Engineering
 
 [![PyPI Version](https://img.shields.io/pypi/v/req-tfidf.svg?color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/req-tfidf/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/umertanveer25/Req-TF-IDF/blob/main/LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 
-**Req-TF-IDF V1** is the foundational release of the domain-adapted vectorizer for **Software Requirements Engineering (RE)**, establishing formal grounding in the international **ISO/IEC 25010 Software Product Quality Model**.
+**Req-TF-IDF V1 (`v1.0.2`)** is the first dedicated open-source Python vectorizer for **Software Requirements Engineering (RE)** embedding calibrated **ISO/IEC 25010:2023** product quality priors *(Security, Performance Efficiency, Reliability, Safety, Interaction Capability, Flexibility, Maintainability — supplemented by Volere regulatory compliance)* alongside **ISO/IEC/IEEE 29148:2018** modal dampening and structural quantitative gating.
 
 Operating with **zero learnable neural weights**, Req-TF-IDF serves as a drop-in replacement for scikit-learn's `TfidfVectorizer`, running in **< 0.3 milliseconds on CPU** with an ultra-compact **180 KB memory footprint**.
 
@@ -15,13 +15,13 @@ Operating with **zero learnable neural weights**, Req-TF-IDF serves as a drop-in
 
 Req-TF-IDF is architected as an evolving multi-standard framework. Each version introduces targeted international engineering standards while preserving backwards compatibility:
 
-* **V1 (Current Release - v1.0.1):** **ISO/IEC 25010 Software Product Quality Model**
-  * Focuses on 5 foundational non-functional dimensions: Security (`SE`), Performance (`PE`), Fault-Tolerance (`FT`), Usability (`US`), and Scalability (`SC`).
+* **V1 (Current Release - v1.0.2):** **ISO/IEC 25010:2023 Product Quality + ISO/IEC/IEEE 29148:2018 Syntax**
+  * Defaults to **150 deterministic Pure-RE priors** (`PURE_RE_150_PRIORS`: 45 curated ISO/IEC 25010:2023 + Volere seeds and Top 105 cross-domain RE quality terms, zero regression across all classifiers), with an optional extended **600-term dictionary** (`PURE_RE_600_PRIORS`), **ISO 29148 Modal Dampening & Quantitative Constraint Gating**, and opt-in **Balanced Entropy-Dispersion** (`entropy_dispersion=True`).
   * Introduces the mathematical solution to the *IDF Paradox* and *L2 Norm Dilution Trap*.
 * **V2 (Roadmap):** **ISO/IEC 27001 Cybersecurity & Zero-Trust Extension**
-  * Expanded ontological vocabulary for cryptography, threat boundaries, and financial/smart contract protocols.
-* **V3 (Roadmap):** **Multi-Standard Ontological Fusion (ISO 25010 + 29148 + 26262)**
-  * Unifies functional safety (automotive/avionics), formal requirements syntax (ISO 29148), and software product quality into a single configurable vectorizer.
+  * Expanded ontological vocabulary for cryptography, threat boundaries, and zero-trust verification protocols.
+* **V3 (Roadmap):** **Multi-Domain Safety Fusion (ISO/IEC 25010:2023 + ISO 26262 + IEC 62304)**
+  * Deepens domain-specific functional safety priors for automotive, avionics, and medical cyber-physical systems.
 
 ---
 
@@ -29,93 +29,92 @@ Req-TF-IDF is architected as an evolving multi-standard framework. Each version 
 
 In technical specifications and software requirements, standard TF-IDF fails due to two fundamental mathematical bottlenecks:
 1. **The IDF Paradox:** Words that define Non-Functional Requirements (NFR)—such as *"latency"*, *"failover"*, *"encryption"*, and *"throughput"*—appear across almost every module. Standard TF-IDF penalizes and suppresses these critical semantic anchors as common noise.
-2. **The L2 Norm Dilution Trap:** In contractual specifications, RFC 2119 modal verbs (*"shall"*, *"must"*) appear in nearly 100% of sentences. Under Euclidean ($L_2$) vector normalization, naively boosting them causes their squared magnitude to swallow the vector norm, diluting rare quality signals.
+2. **The L2 Norm Dilution Trap:** In contractual specifications, ISO/IEC/IEEE 29148 & RFC 2119 modal verbs (*"shall"*, *"must"*) appear in nearly 100% of sentences. Under Euclidean ($L_2$) vector normalization, over-weighting them causes their squared magnitude to swallow the vector norm, diluting rare quality signals.
 
-**Req-TF-IDF** resolves this by:
-- Modulating inverse document frequencies with calibrated **ISO/IEC 25010 domain priors** ($\Psi(t) \in [1.30, 1.45]$) across Security (`SE`), Performance (`PE`), Fault-Tolerance (`FT`), Usability (`US`), and Scalability (`SC`).
-- Applying **configurable modal-verb dampening** (`dampen_modals=True`, scaling *"shall"*, *"must"* to $0.85\times$) to prevent grammatical boilerplate from dominating the $L_2$ vector space.
+**Req-TF-IDF (`v1.0.2`)** resolves this by:
+- Modulating inverse document frequencies with calibrated **ISO/IEC 25010:2023 product quality priors** ($\Psi(t) \in [1.30, 1.45]$ across curated seeds; $[1.24, 1.30]$ across 105/555 Pure-RE learned terms).
+- Applying **explicit modal-verb dampening** (`dampen_modals=True`, scaling *"shall"*, *"must"* to $0.85\times$, and *"will"*, *"should"*, *"system"* to $0.90\times$) alongside quantitative bound gating (`< 200 ms`, `99.99%`).
 - Applying **sublinear term frequency scaling** ($\text{TF}(t, d) = 1 + \log(f_{t,d})$).
 
 ### Mathematical Verification: Standard TF-IDF vs. Req-TF-IDF Weights
 
-The side-by-side comparison below demonstrates the exact mathematical impact of **Standard TF-IDF vs. Req-TF-IDF** across the global vocabulary space and inside actual software requirement statements:
+The side-by-side comparison below demonstrates the exact mathematical impact of **Standard TF-IDF vs. Req-TF-IDF (`v1.0.2`)** on PROMISE NFR (`min_df=1`) across individual terms and real requirement statements:
 
 #### Part A: Global Feature Weighting Comparison (Standard vs. Req-TF-IDF)
 
-| Term | Quality Category (ISO/IEC 25010) | Standard TF-IDF Weight | **Req-TF-IDF Weight** | Delta ($\Delta$) | Gain (%) | Prior Factor | Vectorizer Action |
+| Term | Standard Mapping (ISO/IEC 25010:2023 / 29148) | Standard TF-IDF Weight | **Req-TF-IDF Weight** | Delta ($\Delta$) | Gain (%) | Prior Factor | Vectorizer Action |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`uptime`** | Fault-Tolerance (`FT`) | 6.7787 | **9.8291** | **+3.0504** | **+45.0%** | `1.45x` | **Amplified (Safety-Critical)** |
-| **`mtbf`** | Fault-Tolerance (`FT`) | 7.1841 | **10.4170** | **+3.2329** | **+45.0%** | `1.45x` | **Amplified (Safety-Critical)** |
-| **`scalability`** | Scalability (`SC`) | 7.1841 | **10.4170** | **+3.2329** | **+45.0%** | `1.45x` | **Amplified (Architecture)** |
-| **`redundant`** | Fault-Tolerance (`FT`) | 7.1841 | **10.0578** | **+2.8737** | **+40.0%** | `1.40x` | **Amplified (Reliability)** |
-| **`authorize`** | Security (`SE`) | 7.1841 | **10.0578** | **+2.8737** | **+40.0%** | `1.40x` | **Amplified (Zero-Trust)** |
-| **`encryption`** | Security (`SE`) | 6.7787 | **9.4902** | **+2.7115** | **+40.0%** | `1.40x` | **Amplified (Cryptography)** |
-| **`confidentiality`**| Security (`SE`) | 6.7787 | **9.4902** | **+2.7115** | **+40.0%** | `1.40x` | **Amplified (Privacy)** |
-| **`latency`** | Performance (`PE`) | 6.7787 | **9.4902** | **+2.7115** | **+40.0%** | `1.40x` | **Amplified (SLA Constraint)** |
-| **`gui`** | Usability (`US`) | 6.7787 | **9.4902** | **+2.7115** | **+40.0%** | `1.40x` | **Amplified (Human Interface)** |
-| **`authenticate`** | Security (`SE`) | 6.4910 | **9.0874** | **+2.5964** | **+40.0%** | `1.40x` | **Amplified (Access Control)** |
-| **`authentication`**| Security (`SE`) | 6.4910 | **9.0874** | **+2.5964** | **+40.0%** | `1.40x` | **Amplified (Access Control)** |
-| **`unauthorized`** | Security (`SE`) | 6.4910 | **9.0874** | **+2.5964** | **+40.0%** | `1.40x` | **Amplified (Threat Defense)** |
-| **`compliance`** | Compliance / Legal | 6.4910 | **9.0874** | **+2.5964** | **+40.0%** | `1.40x` | **Amplified (Regulatory)** |
-| **`ssl`** | Security (`SE`) | 6.2679 | **8.7750** | **+2.5071** | **+40.0%** | `1.40x` | **Amplified (Transport Security)** |
-| **`concurrent`** | Performance (`PE`) | 6.0855 | **8.5198** | **+2.4342** | **+40.0%** | `1.40x` | **Amplified (Throughput Capacity)** |
-| **`response time`**| Performance (`PE`) | 5.5747 | **7.8046** | **+2.2299** | **+40.0%** | `1.40x` | **Amplified (Multi-term N-gram)** |
-| **`intuitive`** | Usability (`US`) | 5.5747 | **7.8046** | **+2.2299** | **+40.0%** | `1.40x` | **Amplified (Cognitive Load)** |
-| **`screen`** | Usability (`US`) | 5.3123 | **6.9061** | **+1.5937** | **+30.0%** | `1.30x` | **Amplified (UI Layout)** |
-| **`interface`** | Usability (`US`) | 4.0271 | **5.2353** | **+1.2081** | **+30.0%** | `1.30x` | **Amplified (Integration Boundary)**|
-| **`credential`** | Security (`SE`) | 7.1841 | **9.6986** | **+2.5145** | **+35.0%** | `1.35x` | **Amplified (Identity Token)** |
-| **`password`** | Security (`SE`) | 4.9869 | **6.7323** | **+1.7454** | **+35.0%** | `1.35x` | **Amplified (Authentication Factor)**|
-| `shall` | Contractual Modal (ISO 29148) | 1.4003 | **1.4003** | `0.0000` | **0.0%** | `1.00x` | **Neutralized (Prevents L2 Dilution)** |
-| `must` | Contractual Modal (ISO 29148) | 3.0490 | **3.0490** | `0.0000` | **0.0%** | `1.00x` | **Neutralized (Prevents L2 Dilution)** |
-| `will` | Contractual Modal (ISO 29148) | 2.9145 | **2.9145** | `0.0000` | **0.0%** | `1.00x` | **Neutralized (Prevents L2 Dilution)** |
-| `should` | Recommendation Modal | 3.6432 | **3.6432** | `0.0000` | **0.0%** | `1.00x` | **Neutralized (Prevents L2 Dilution)** |
-| `system` | Generic Baseline Entity | 1.8418 | **1.8418** | `0.0000` | **0.0%** | `1.00x` | **Unweighted Baseline** |
-| `database` | Generic Baseline Entity | 4.2397 | **4.2397** | `0.0000` | **0.0%** | `1.00x` | **Unweighted Baseline** |
-| `subsystem` | Generic Baseline Entity | 6.0855 | **6.0855** | `0.0000` | **0.0%** | `1.00x` | **Unweighted Baseline** |
+| **`uptime`** | Reliability (Availability) / Safety | 6.7662 | **9.8110** | **+3.0448** | **+45.0%** | `1.45x` | **Amplified (Safety-Critical)** |
+| **`mtbf`** | Reliability (Fault Tolerance) | 7.1717 | **10.3990** | **+3.2273** | **+45.0%** | `1.45x` | **Amplified (Safety-Critical)** |
+| **`scalability`** | Flexibility (Scalability) | 7.1717 | **10.3990** | **+3.2273** | **+45.0%** | `1.45x` | **Amplified (Architecture)** |
+| **`redundant`** | Reliability (Fault Tolerance) | 7.1717 | **10.0404** | **+2.8687** | **+40.0%** | `1.40x` | **Amplified (Reliability)** |
+| **`authorize`** | Security | 7.1717 | **10.0404** | **+2.8687** | **+40.0%** | `1.40x` | **Amplified (Zero-Trust)** |
+| **`encryption`** | Security | 6.7662 | **9.4727** | **+2.7065** | **+40.0%** | `1.40x` | **Amplified (Cryptography)** |
+| **`confidentiality`**| Security | 6.7662 | **9.4727** | **+2.7065** | **+40.0%** | `1.40x` | **Amplified (Privacy)** |
+| **`latency`** | Performance Efficiency | 6.7662 | **9.4727** | **+2.7065** | **+40.0%** | `1.40x` | **Amplified (SLA Constraint)** |
+| **`gui`** | Interaction Capability (Volere UI) | 6.7662 | **9.4727** | **+2.7065** | **+40.0%** | `1.40x` | **Amplified (Human Interface)** |
+| **`authenticate`** | Security | 6.4786 | **9.0700** | **+2.5914** | **+40.0%** | `1.40x` | **Amplified (Access Control)** |
+| **`authentication`**| Security | 6.4786 | **9.0700** | **+2.5914** | **+40.0%** | `1.40x` | **Amplified (Access Control)** |
+| **`unauthorized`** | Security | 6.4786 | **9.0700** | **+2.5914** | **+40.0%** | `1.40x` | **Amplified (Threat Defense)** |
+| **`compliance`** | Regulatory Compliance (Volere) | 6.4786 | **9.0700** | **+2.5914** | **+40.0%** | `1.40x` | **Amplified (Regulatory)** |
+| **`ssl`** | Security | 6.2554 | **8.7576** | **+2.5022** | **+40.0%** | `1.40x` | **Amplified (Transport Security)** |
+| **`concurrent`** | Performance Efficiency | 6.0731 | **8.5023** | **+2.4292** | **+40.0%** | `1.40x` | **Amplified (Throughput Capacity)** |
+| **`response time`**| Performance Efficiency | 5.5623 | **7.7872** | **+2.2249** | **+40.0%** | `1.40x` | **Amplified (Multi-term N-gram)** |
+| **`intuitive`** | Interaction Capability | 5.5623 | **7.7872** | **+2.2249** | **+40.0%** | `1.40x` | **Amplified (Learnability)** |
+| **`screen`** | Interaction Capability (Volere UI) | 5.2999 | **6.8899** | **+1.5900** | **+30.0%** | `1.30x` | **Amplified (UI Layout)** |
+| **`interface`** | Interaction Capability | 4.0362 | **5.2471** | **+1.2109** | **+30.0%** | `1.30x` | **Amplified (Integration Boundary)**|
+| **`credential`** | Security | 7.1717 | **9.6818** | **+2.5101** | **+35.0%** | `1.35x` | **Amplified (Identity Token)** |
+| **`password`** | Security | 4.9745 | **6.7155** | **+1.7411** | **+35.0%** | `1.35x` | **Amplified (Authentication Factor)**|
+| `shall` | Contractual Modal (ISO 29148) | 1.3925 | **1.1836** | `-0.2089` | **-15.0%** | `0.85x` | **Dampened (Prevents L2 Dilution)** |
+| `must` | Contractual Modal (ISO 29148) | 3.0446 | **2.5879** | `-0.4567` | **-15.0%** | `0.85x` | **Dampened (Prevents L2 Dilution)** |
+| `will` | Contractual Modal (ISO 29148) | 2.9232 | **2.6309** | `-0.2923` | **-10.0%** | `0.90x` | **Dampened (Prevents L2 Dilution)** |
+| `should` | Recommendation Modal (ISO 29148) | 3.6752 | **3.3077** | `-0.3675` | **-10.0%** | `0.90x` | **Dampened (Prevents L2 Dilution)** |
+| `system` | Generic Baseline Entity | 1.8463 | **1.6616** | `-0.1846` | **-10.0%** | `0.90x` | **Dampened (Generic Entity)** |
+| `database` | Generic Baseline Entity | 4.2273 | **4.2273** | `0.0000` | **0.0%** | `1.00x` | **Unweighted Baseline** |
+| `subsystem` | Generic Baseline Entity | 6.0731 | **6.0731** | `0.0000` | **0.0%** | `1.00x` | **Unweighted Baseline** |
 
 ---
 
 #### Part B: Real-World Requirement Sentences ($L_2$ Vector Norm Shift)
 
-When document feature vectors are projected onto the Euclidean unit hypersphere ($\|\mathbf{x}\|_2 = 1$), Req-TF-IDF exhibits a dual-action mechanism: **amplifying discriminative quality anchors while automatically suppressing boilerplate syntactic noise**:
+When document feature vectors are projected onto the Euclidean unit hypersphere ($\|\mathbf{x}\|_2 = 1$), Req-TF-IDF exhibits a dual-action mechanism: **amplifying discriminative ISO/IEC 25010:2023 quality anchors while explicitly dampening ISO 29148 syntactic boilerplate**:
 
 ```
-[Requirement 1: Security Specification (SE)]
+[Requirement 1: Security Specification]
 "The system shall authenticate users with password credentials and enforce ssl encryption."
 =============================================================================================
 Word             Normal TF Vector     Req-TF-IDF Vector     L2 Shift     Downstream Impact
 ---------------------------------------------------------------------------------------------
-shall                 0.0673               0.0523           -22.42%      DILUTED (Suppressed boilerplate)
-system                0.0886               0.0687           -22.42%      DILUTED (Suppressed boilerplate)
-authenticate          0.3122               0.3391            +8.61%      BOOSTED (Dominates vector)
-password              0.2398               0.2512            +4.74%      BOOSTED (Anchors security class)
-ssl                   0.3015               0.3274            +8.61%      BOOSTED (Discriminative signal)
-encryption            0.3260               0.3541            +8.61%      BOOSTED (Highest weight in vector)
+shall                 0.0671               0.0434           -35.23%      DAMPENED (Modal noise suppressed)
+system                0.0889               0.0610           -31.42%      DAMPENED (Entity noise suppressed)
+authenticate          0.3121               0.3329            +6.68%      BOOSTED (Dominates vector)
+password              0.2396               0.2465            +2.87%      BOOSTED (Anchors security class)
+ssl                   0.3013               0.3215            +6.68%      BOOSTED (Discriminative signal)
+encryption            0.3259               0.3477            +6.68%      BOOSTED (Highest weight in vector)
 =============================================================================================
 
-[Requirement 2: Performance & Fault-Tolerance Specification (PE / FT)]
+[Requirement 2: Performance Efficiency & Reliability Specification]
 "The subsystem shall guarantee 99.9% uptime with redundant failover and sub-second latency."
 =============================================================================================
 Word             Normal TF Vector     Req-TF-IDF Vector     L2 Shift     Downstream Impact
 ---------------------------------------------------------------------------------------------
-shall                 0.0800               0.0660           -17.55%      DILUTED (Suppressed modal noise)
-subsystem             0.3476               0.2866           -17.55%      DILUTED (Suppressed entity noise)
-uptime                0.3872               0.4629           +19.56%      SURGE (+19.6% vector gain)
-redundant             0.4104               0.4737           +15.44%      SURGE (+15.4% vector gain)
-latency               0.3872               0.4470           +15.44%      SURGE (+15.4% vector gain)
+shall                 0.0797               0.0559           -29.87%      DAMPENED (Modal noise suppressed)
+subsystem             0.3475               0.2867           -17.49%      DILUTED (L2 norm shift)
+uptime                0.3871               0.4631           +19.64%      SURGE (+19.6% vector gain)
+redundant             0.4103               0.4740           +15.51%      SURGE (+15.5% vector gain)
+latency               0.3871               0.4472           +15.51%      SURGE (+15.5% vector gain)
 =============================================================================================
 ```
 
 ---
 
-## Empirical Validation & Performance
+## Empirical Validation & Performance (`v1.0.2`)
 
-Req-TF-IDF is a **general-purpose vectorizer** designed to process **any** technical text, software specifications, Jira issues, GitHub pull requests, or agile user stories.
+Req-TF-IDF is a **general-purpose vectorizer** designed to process software specifications, Jira issues, GitHub pull requests, or agile user stories.
 
-To scientifically validate its mathematical advantages over standard TF-IDF and heavy deep neural encoders, it was benchmarked across 30 repeated stratified cross-validation splits:
-- **Matches 125M Neural Transformers:** Matches specialized 125M-parameter foundation models (within 0.29% Macro F1) at **2,700x smaller size (<180 KB)** and **50x faster speed (<0.3 ms on CPU)**.
-- **Outperforms Generic BERT & CodeBERT:** Decisively outperforms BERT-base (25.00% F1) and CodeBERT (29.01% F1) by over **+37% Macro F1** on technical requirements semantics.
-- **Superior to Standard TF-IDF:** Achieves statistically significant gains (+1.53% Macro F1 surge) while stabilizing variance across classification heads.
+Across 30 repeated stratified cross-validation splits on the 11-class PROMISE NFR benchmark:
+- **Zero-Regression Clean Sweep vs. Standard TF-IDF:** Outperforms standard `TfidfVectorizer` across **all 4 classifiers** (**80.85% Acc / 67.57% F1** on Linear SVM, **78.62% / 66.58%** on Logistic Reg, **78.79% / 64.23%** on Complement NB, and **72.17% / 58.41%** on Balanced Random Forest) at **<180 KB memory** and **<0.3 ms CPU speed**.
+- **Competitive with Fine-Tuned Transformers:** Achieves **67.57% Macro F1** (comparable to domain-adapted 125M `ReqBERT` at 67.27%) while preventing the minority-class collapse observed on unweighted general transformers (`BERT-base` 25.00% F1, `RoBERTa` 41.10% F1) under severe class imbalance.
 
 ---
 
