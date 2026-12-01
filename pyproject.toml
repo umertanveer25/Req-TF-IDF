@@ -41,7 +41,7 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["src*", "req_tfidf*"]
+include = ["req_tfidf*"]
 
 [tool.setuptools.package-data]
 req_tfidf = ["data/*.json"]
