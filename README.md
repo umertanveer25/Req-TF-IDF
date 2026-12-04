@@ -146,7 +146,16 @@ The side-by-side comparison below demonstrates the exact mathematical impact of 
 
 #### Part B: Real-World Requirement Sentences ($L_2$ Vector Norm Shift)
 
-When document feature vectors are projected onto the Euclidean unit hypersphere ($\|\mathbf{x}\|_2 = 1$), Req-TF-IDF exhibits a dual-action mechanism: **amplifying discriminative ISO/IEC 25010:2023 quality anchors while explicitly dampening ISO 29148 syntactic boilerplate**:
+When document feature vectors are projected onto the Euclidean unit hypersphere ($\|\mathbf{x}\|_2 = 1$), Req-TF-IDF exhibits a dual-action mechanism: **amplifying discriminative ISO/IEC 25010:2023 quality anchors while explicitly dampening ISO 29148 syntactic boilerplate**. Because the unit vector enforces constant $L_2$ energy ($\sum_i x_i^2 = 1$), shifting weights operates as a targeted reallocation: **negative shifts** on ubiquitous filler (`shall`, `system`, `user`, `subsystem`) and **positive shifts** on domain quality terms (`uptime`, `redundant`, `latency`, `encryption`, `intuitive`) are both desired simultaneously.
+
+<div align="center">
+  <img src="figures/fig2_l2_shift_and_priors.png" alt="Figure 2: Dual-Action L2 Norm Reallocation and Calibrated Multiplier Spectrum" width="100%"/>
+  <br/>
+  <em><strong>Figure 2:</strong> (a) Exact normalized $L_2$ percentage weight shifts across three real requirement specifications from PROMISE/RE benchmarks, showing boilerplate suppression alongside quality-anchor amplification. (b) Distribution of bounded $\Psi_{\text{base}}(t)$ multipliers across all <code>v1.1.1</code> dictionaries, modal dampeners, and structural cue tokens.</em>
+</div>
+
+* **Panel (a) — Solving Both Bottlenecks Simultaneously:** Across all three real requirement sentences (`Security`, `Performance & Reliability`, and `Interaction Capability`), ISO 29148 modal boilerplate (`shall` at **`-35.23%`** / **`-29.87%`** / **`-29.51%`**) and generic entities (`system` at **`-31.42%`**, `user` at **`-21.21%`**, `subsystem` at **`-17.49%`**) surrender vector magnitude—eliminating the **$L_2$ Norm Dilution Trap**. That freed unit-sphere energy flows directly into non-functional discriminators (`uptime` **`+19.64%`**, `intuitive` **`+16.11%`**, `redundant` **`+15.51%`**, `latency` **`+15.51%`**, `screen`/`interface` **`+7.82%`**, `encryption`/`authenticate`/`ssl` **`+6.68%`**), counteracting the **IDF Paradox**.
+* **Panel (b) — Bounded, Multi-Tier Calibration ($\Psi_{\text{base}}(t) \in [0.85\times, 1.45\times]$):** Rather than extreme heuristics that distort linear decision margins, every package multiplier remains tightly bounded around the neutral `1.00×` lexicon baseline across four explicit tiers: **`45`** curated ISO/IEC 25010:2023 + Volere seeds (`[1.30x, 1.45x]`), **`105`** default corpus-learned Pure-RE terms in `PURE_RE_150_PRIORS` (`[1.2029x, 1.2904x]`) or **`555`** extended terms in `PURE_RE_600_PRIORS` (`[1.1291x, 1.2904x]`), **`6`** dampened ISO 29148 modals/generic nouns (`[0.85x, 0.95x]`), and **`2`** regex structural gates (`__re_crud_action__` `1.25x`, `__re_quant_bound__` `1.45x`).
 
 ```
 [Requirement 1: Security Specification]
@@ -329,7 +338,8 @@ Req-TF-IDF/
 │       ├── pure_re_150_priors.json    # Default 150-term frozen prior dictionary (SHA-256 verified)
 │       └── pure_re_600_priors.json    # Extended 600-term frozen prior dictionary (SHA-256 verified)
 ├── figures/
-│   └── fig1_architecture.png          # System & Package Architecture Flowchart (300 DPI)
+│   ├── fig1_architecture.png          # System & Package Architecture Flowchart (300 DPI)
+│   └── fig2_l2_shift_and_priors.png   # Dual-Action L2 Norm Shift & Prior Spectrum (300 DPI)
 ├── results/
 │   ├── benchmark_30splits_comparison.csv     # Verified 30-split evaluation metrics across all models
 │   └── avaxtoolkit_validation_results.json   # Real-world validation output on arminreiter/avaxtoolkit
