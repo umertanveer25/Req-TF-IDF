@@ -46,52 +46,63 @@ In modern Software Requirements Engineering (RE), automated classification and a
 
 ---
 
-## 2. System Architecture & Mathematical Formulation
+## 2. System & Package Architecture & Mathematical Formulation
 
-The end-to-end framework of Req-TF-IDF consists of four transparent stages:
+<div align="center">
+  <img src="figures/fig1_architecture.png" alt="Req-TF-IDF V1 System and Package Architecture Flowchart" width="100%"/>
+  <br/>
+  <em><strong>Figure 1:</strong> End-to-end two-stage architecture of <code>req-tfidf</code> (<code>v1.1.1</code>) — separating offline multi-corpus calibration (Stage 1, Nodes A–D) from the lightweight, scikit-learn compatible runtime vectorization pipeline (Stage 2, Nodes 1–5).</em>
+</div>
 
-```
-+-------------------------------------------------------------------------------------------------+
-|                                    Req-TF-IDF ARCHITECTURE                                      |
-+-------------------------------------------------------------------------------------------------+
-|                                                                                                 |
-|   [Stage 1: Multi-Suite Domain Corpus & Pure-RE Prior Extraction]                                  |
-|       --> 26 Verified Real RE & Jira Corpora (PURE, PROMISE, FNFC, TAWOS, NeoDataset, ASF Jira)  |
-|       --> 331,616 Unique Real Sentences (SHA-256 Delta = 0) -> 150 Default / 600 Ext Priors     |
-|                                                                                                 |
-|   [Stage 2: ISO/IEC 25010:2023 Product Quality & ISO/IEC/IEEE 29148:2018 Syntax Mechanics]      |
-|       --> Security:               encrypt, aes, rbac, authentication, unauthorized, ssl         |
-|       --> Performance Efficiency: latency, throughput, milliseconds, response time, tps         |
-|       --> Reliability & Safety:   failover, redundant, uptime, mttr, disaster recovery, reboot  |
-|       --> Interaction Capability: gui, ux, ui, interface, intuitive, dialog, screen (Volere)    |
-|       --> Flexibility & Maintain: scalable, modularity, maintainability + compliance (gdpr/hipaa)|
-|       --> ISO 29148 Mechanics:    Modal dampening (0.85x-0.95x) + Quantitative bound gating     |
-|                                                                                                 |
-|   [Stage 3: Calibrated Sublinear Req-IDF Vectorization]                                         |
-|       --> Sublinear Term Frequency: TF(t, d) = 1 + log(f_{t,d})                                 |
-|       --> Domain-Adapted Weight:    Req-IDF(t) = IDF(t) * Omega_{domain}(t)                     |
-|       --> Calibrated L2 Preservation: x_{norm} = x / ||x||_2                                    |
-|                                                                                                 |
-|   [Stage 4: Cost-Sensitive Downstream Classification (30 Repeated Splits)]                      |
-|       --> Evaluated on PROMISE NFR 11-Class Benchmark                                           |
-|       --> Repeated Stratified 10-Fold Cross-Validation x 3 Random Partitions                    |
-+-------------------------------------------------------------------------------------------------+
-```
+<br/>
+
+`req-tfidf` decouples expensive multi-corpus prior discovery (**Stage 1**) from deterministic, zero-training runtime vectorization (**Stage 2**). PyPI users never download raw corpora or run harvesting scripts at inference time; instead, immutable hash-verified prior tables load automatically on package import while `RobustCorpusHarvester` remains lazily isolated in [`req_tfidf/corpus_harvester.py`](req_tfidf/corpus_harvester.py).
+
+---
+
+### Stage 1: Offline Deterministic Corpus & Prior Calibration (`Nodes A → D`)
+
+| Node | Component / Module | Role & Engineering Guarantees |
+| :--- | :--- | :--- |
+| **A** | **26 Real Public RE Sources** (`CANONICAL_26_SUITES`) | Aggregates 26 heterogeneous open-source requirements datasets spanning IEEE 830 specs, agile backlogs, security standards, and cyber-physical SRS (`PURE`, `PROMISE_exp`, `FNFC`, `Dalpiaz`, `Dronology`, `OWASP ASVS`, `SecReq`, `DOSSPRE`, `TAWOS`, `NeoDataset`, `RE-E2E`, and 6 `ASF Jira / JOSSE` batches). Cross-corpus sourcing prevents prior leakage to any single benchmark. |
+| **B** | **`RobustCorpusHarvester`** (`req_tfidf/corpus_harvester.py`) | Strips code blocks, HTML tags, URLs, and stack traces; enforces sentence length (`25–400` chars) and alphabetic density filters; applies global **SHA-256** deduplication; and performs canonical `(suite_id, sha256)` lexicographical sorting to guarantee bit-for-bit deterministic output (**331,616 unique real sentences, $\Delta = 0$**). Refuses silent synthetic substitution unless `allow_synthetic_fallback=True` is passed explicitly for headless CI. |
+| **C** | **International Standards Seed Axis** (`ISO_IEC_25010_PRIORS`) | Defines **45 expert quality seeds** (`[1.30x, 1.45x]`) mapped directly to **ISO/IEC 25010:2023** characteristics (*Security*, *Performance Efficiency*, *Reliability*, *Safety*, *Interaction Capability*, *Flexibility*, *Maintainability*) and Volere UI / regulatory compliance anchors (`gdpr`, `hipaa`, `compliance`, `screen`). |
+| **D** | **Frozen Domain Prior Artifacts** (`req_tfidf/data/`) | Persists two immutable lookup tables shipped inside the wheel and loaded via `_load_priors_json()` at import:<br/>• **`pure_re_150_priors.json`** *(default)*: **150 terms** (`[1.2029, 1.45]`; 45 seeds + top 105 corpus-derived RE anchors; canonical SHA-256 prefix `9d19bb9b51a3...`).<br/>• **`pure_re_600_priors.json`** *(extended)*: **600 terms** (`[1.1291, 1.45]`; 45 seeds + top 555 corpus-derived anchors; canonical SHA-256 prefix `271153617122...`). |
+
+---
+
+### Stage 2: Runtime Vectorization Engine (`Nodes 1 → 5`)
+
+Both **`SoftwareReqVectorizer`** (Series 1 domain-named entry point) and **`ReqTFIDFVectorizer`** inherit scikit-learn's `BaseEstimator` and `TransformerMixin`, ensuring full compatibility with `Pipeline`, `clone()`, `GridSearchCV`, and `joblib` serialization:
+
+1. **Input Sanitization — `_sanitize()`:** Coerces `None`, empty strings, and non-string entries safely into clean text records (producing all-zero sparse rows rather than crashing noisy backlog pipelines) while raising an explicit `ValueError` if `raw_documents` itself is `None`.
+2. **Syntactic & Structural Cue Gating — `augment_re_structural_tokens()` (`structural_gating=True`):** Injects zero-dependency symbolic meta-tokens prior to tokenization so classifiers capture verifiable syntactic structure without neural parsers:
+   * `__re_quant_bound__` (up to `min(2, matches)` tokens, scaled by `1.45x` in $\Psi$): Detects numeric SLA metrics and units (`%`, `ms`, `tps`, `mbps`, `gb`, `hz`), cryptographic/compliance identifiers (`AES-256`, `TLS`, `ISO`, `WCAG`, `HIPAA`, `GDPR`), and relational bounds (`<=`, `>=`, `within <n>`, `at least <n>`, `no more than <n>`).
+   * `__re_crud_action__` (scaled by `1.25x` in $\Psi$): Detects RFC 2119 / ISO 29148 modal + CRUD action templates (e.g., *`shall [be able to | allow user to] create/edit/delete/view/export`*), giving functional requirements an explicit syntactic signature.
+3. **Base Sparse Extraction:** Wraps scikit-learn's `TfidfVectorizer(min_df=2, max_features=35000, ngram_range=(1, 2), sublinear_tf=True, norm="l2")`, computing sublinear term frequency $1 + \ln(f_{t,d})$ and smooth $\text{IDF}(t) = 1 + \ln\frac{1 + N}{1 + \text{df}(t)}$ across unigrams and bigrams.
+4. **Domain & Syntactic Weighting Matrix $\Psi(t)$:** Modulates each vocabulary dimension $t$ via $\Psi(t) = \Psi_{\text{base}}(t) \cdot e_f(t)$ across three composable mechanisms:
+   * **a) Domain Priors (`150` / `600` JSON):** Applies exact unigram/bigram priors or propagates `max(domain_priors)` across constituent tokens of unseen bigrams containing a quality anchor—directly countering the **IDF Paradox**.
+   * **b) ISO/IEC/IEEE 29148:2018 Modal Dampening (`dampen_modals=True`):** Attenuates ubiquitous contractual boilerplate (`shall`/`must` $\to 0.85\times$, `will`/`should`/`system` $\to 0.90\times$, `user` $\to 0.95\times$; propagated as `min` when every token of an n-gram is a modal boilerplate word) so filler words cannot trigger the **$L_2$ Norm Dilution Trap**.
+   * **c) Opt-in Balanced Entropy-Dispersion $e_f(t)$ (`entropy_dispersion=True`):** When labels `y` ($C > 1$ classes) are passed to `fit(X, y)`, computes Laplace-smoothed class-balanced binary prevalence $\tilde{p}_c(t) \propto \frac{\text{df}_c(t) + 0.5}{N_c + 1.0}$ (preventing majority classes from masking minority-class signals), evaluates normalized class specificity $\text{spec}(t) = \text{clip}(1 - H(t)/\ln C,\, 0,\, 1)$, applies exponential frequency shrinkage $r(t) = 1 - e^{-\text{df}(t)/\tau}$ ($\tau = 4.0$), and smoothly rescales $\Psi(t)$ within **$[0.85, 1.15]$** (`alpha_entropy=0.15`, `beta_dampen=0.15`). Runs purely unsupervised ($e_f(t) = 1$) whenever `entropy_dispersion=False` or `y=None`.
+5. **Euclidean $L_2$ Normalization ($\|\mathbf{x}\|_2 = 1$) & Downstream Classifiers:** Projects $\mathbf{X}_{\text{base}} \odot \Psi$ onto the Euclidean unit sphere (`normalize(..., norm="l2")`), keeping the entire representation **< 180 KB RAM** at **< 0.3 ms CPU latency** for linear and ensemble heads (**Linear SVM**, **Logistic Regression**, **Complement Naive Bayes**, and **Random Forest**).
+
+---
 
 ### Mathematical Definitions:
 
 #### 1. Sublinear Term Frequency
 To prevent long, verbose requirement sentences from dominating short, concise contractual statements:
-$$\text{TF}(t, d) = \begin{cases} 1 + \log(f_{t,d}) & \text{if } f_{t,d} > 0 \\ 0 & \text{otherwise} \end{cases}$$
+$$\text{TF}(t, d) = \begin{cases} 1 + \ln(f_{t,d}) & \text{if } f_{t,d} > 0 \\ 0 & \text{otherwise} \end{cases}$$
 
 #### 2. Calibrated Domain-Adapted IDF ($\text{Req-IDF}$)
-Rather than treating all vocabulary terms uniformly, term weights are modulated through calibrated quality and syntactic priors $\Psi(t)$:
-$$\text{Req-IDF}(t) = \left(1 + \log\frac{1 + N}{1 + \text{DF}(t)}\right) \times \Psi_{\text{domain}}(t)$$
+Rather than treating all vocabulary terms uniformly, inverse document frequency weights are modulated through $\Psi(t) = \Psi_{\text{base}}(t) \cdot e_f(t)$:
+$$\text{Req-IDF}(t) = \left(1 + \ln\frac{1 + N}{1 + \text{df}(t)}\right) \times \Psi_{\text{base}}(t) \times e_f(t)$$
 where:
-$$\Psi_{\text{domain}}(t) = \begin{cases} 1.30 - 1.45 & \text{if } t \in \text{Curated ISO/IEC 25010:2023 Quality Attributes} \\ 1.24 - 1.30 & \text{if } t \in \text{Corpus-Derived Pure-RE Quality Expansion (105/555 terms)} \\ 0.85 - 0.95 & \text{if } t \in \text{ISO/IEC/IEEE 29148 Modals (shall, must, will, should, system)} \\ 1.00 & \text{for standard English lexicon} \end{cases}$$
+$$\Psi_{\text{base}}(t) = \begin{cases} 1.30 - 1.45 & \text{if } t \in \text{Curated ISO/IEC 25010:2023 + Volere Seeds (45 terms)} \\ 1.2029 - 1.2904 & \text{if } t \in \text{Default Pure-RE Expansion (105 terms; 600-dict: } 1.1291 - 1.2904\text{)} \\ 1.45 \text{ / } 1.25 & \text{if } t \in \{\texttt{\_\_re\_quant\_bound\_\_},\, \texttt{\_\_re\_crud\_action\_\_}\} \text{ (Structural Gating)} \\ 0.85 - 0.95 & \text{if } t \in \text{ISO/IEC/IEEE 29148 Modals (shall, must, will, should, system, user)} \\ 1.00 & \text{for standard English lexicon} \end{cases}$$
+and $e_f(t) \in [0.85, 1.15]$ when supervised `entropy_dispersion=True` is enabled (otherwise $e_f(t) = 1.00$).
 
 #### 3. Calibrated Norm Preservation
-Vectors are projected onto the $L_2$ unit hypersphere:
+Weighted vectors are projected onto the $L_2$ unit hypersphere:
 $$\mathbf{x}_{\text{req}} = \frac{\mathbf{x} \odot \mathbf{\Psi}}{\left\|\mathbf{x} \odot \mathbf{\Psi}\right\|_2}$$
 
 ### Mathematical Proof & Side-by-Side Term Impact:
@@ -306,19 +317,30 @@ pipeline = Pipeline([
 ```
 Req-TF-IDF/
 ├── README.md                          # Comprehensive architectural and empirical documentation
-├── requirements.txt                   # Production dependencies (scikit-learn, numpy, pandas)
+├── README_PYPI.md                     # PyPI distribution README
+├── pyproject.toml                     # Build metadata and package configuration (v1.1.1)
+├── requirements.txt                   # Production dependencies (scikit-learn, numpy, scipy, pandas)
 ├── LICENSE                            # MIT License
-├── .gitignore                         # Build and cache exclusion specifications
-├── contracts/
-│   └── RequirementsRegistry.sol       # Avalanche C-Chain smart contract for on-chain attestation
+├── req_tfidf/                         # Published Python package (pip install req-tfidf)
+│   ├── __init__.py                    # Lazy harvester export + core public API
+│   ├── req_tfidf.py                   # SoftwareReqVectorizer & ReqTFIDFVectorizer implementation
+│   ├── corpus_harvester.py            # RobustCorpusHarvester (26-suite SHA-256 pipeline)
+│   └── data/
+│       ├── pure_re_150_priors.json    # Default 150-term frozen prior dictionary (SHA-256 verified)
+│       └── pure_re_600_priors.json    # Extended 600-term frozen prior dictionary (SHA-256 verified)
+├── figures/
+│   └── fig1_architecture.png          # System & Package Architecture Flowchart (300 DPI)
 ├── results/
 │   ├── benchmark_30splits_comparison.csv     # Verified 30-split evaluation metrics across all models
 │   └── avaxtoolkit_validation_results.json   # Real-world validation output on arminreiter/avaxtoolkit
 ├── src/
-│   ├── req_tfidf.py                   # Production ReqTFIDFVectorizer class with ISO/IEC 25010 priors
 │   ├── benchmark_30splits.py          # Reproducible 30-split repeated stratified cross-validation script
 │   └── validate_avaxtoolkit.py        # Real-world validation script on arminreiter/avaxtoolkit
-└── figures/                           # Visualizations, confusion matrices, and weight distributions
+├── tests/
+│   ├── test_v102_vectorizer.py        # Vectorizer, JSON SHA-256 seals, and sklearn parity tests
+│   └── test_deterministic_harvester.py # Deterministic 26-corpus SHA-256 reproducibility tests
+└── contracts/
+    └── RequirementsRegistry.sol       # Avalanche C-Chain smart contract for on-chain attestation
 ```
 
 ---
