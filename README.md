@@ -297,6 +297,47 @@ To verify that domain-calibrated priors do not degrade performance when applied 
 
 ---
 
+### Corpus Scale & Class-Wise Diagnostic (`PROMISE_exp` vs. 26-Suite Calibration Corpus)
+
+<div align="center">
+  <img src="figures/fig5_corpus_and_perclass.png" alt="Figure 5: 26-Corpus Calibration Volume and 11-Class Per-Class Gain" width="100%"/>
+  <br/>
+  <em><strong>Figure 5:</strong> (a) Log-scale distribution of all <strong>331,616</strong> globally unique requirements across the 26 public calibration corpora (<code>389,583</code> raw sentences deduplicated via SHA-256; <code>PROMISE_exp</code> accounts for <code>969</code> raw / <code>800</code> net-new unique sentences, or just <strong>0.24%</strong>). (b) Per-class Linear SVM Macro-F1 change (<code>Standard TF-IDF → Req-TF-IDF v1.1.1</code>) across all 11 <code>PROMISE_exp</code> classes ordered by F1 gain.</em>
+</div>
+
+#### Part A: 26-Suite Calibration Corpus Composition (`RobustCorpusHarvester`)
+
+| Corpus Domain Bucket | Suites Included | Raw Extracted | **Unique Kept (SHA-256)** | Corpus Share |
+| :--- | :--- | :---: | :---: | :---: |
+| **Agile Open-Source Backlogs (`3` suites)** | `17_HF_TAWOS_Deep` (`112,863`), `19_HF_NeoDataset` (`84,658`), `18_HF_TAWOS_Stories` (`15,894`) | `254,256` | **`213,415`** | `64.36%` |
+| **ASF Jira Issue Specs (`6` suites)** | `21_ASF_Jira_Batch_1..6` (`14,463` / `16,409` / `15,353` / `13,266` / `10,785` / `11,426`) | `84,670` | **`81,702`** | `24.64%` |
+| **Formal SRS & Academic RE (`10` suites)** | `01_PURE_SRS` (`17,429`), `03_FNFC_Large` (`6,379`), `20_HF_RE_E2E` (`5,413`), `07_Dalpiaz` (`2,180`), `02_PROMISE_EXP` (`800`), `05_UStT` (`469`), `10_Leeds_WASP` (`147`), `15_Explainable` (`87`), `04_Labeled_RE` (`45`), `14_FR_NFR` (`35`) | `46,348` | **`32,984`** | `9.95%` |
+| **Security & Compliance (`3` suites)** | `12_DOSSPRE` (`1,281`), `09_OWASP_ASVS` (`609`), `11_SecReq` (`439`) | `2,954` | **`2,329`** | `0.70%` |
+| **Safety-Critical & Traceability (`4` suites)** | `06_Ardoco_Arch` (`369`), `13_Medical_RE` (`319`), `08_Dronology_UAV` (`254`), `16_NASA_BSL` (`244`) | `1,355` | **`1,186`** | `0.36%` |
+| **Total (`26 / 26` Suites)** | *Canonical lexicographical SHA-256 sort ($\Delta = 0$)* | **`389,583`** | **`331,616`** | **`100.00%`** |
+
+*Note on `02_PROMISE_EXP` Count:* Raw `PROMISE_exp.arff` holds `969` rows (`966` unique; `957` in 11-class CV after excluding `< 15`-sample `PO`), and `02_PROMISE_EXP` extracts `1,591` raw rows (`PROMISE_exp.arff` + overlapping `nfr.arff`). Because `01_PURE_SRS` (`17,429`) runs first alphabetically and already shares `166` identical requirements, global SHA-256 deduplication attributes **`800` net-new unique sentences (`0.24%`)** to `02_PROMISE_EXP`.
+
+#### Part B: Per-Class Quality-Attribute Impact (`PROMISE_exp`, 30 Splits)
+
+| Class | Category | Samples ($N$) | **Linear SVM $\Delta$ Recall** | **Linear SVM $\Delta$ F1** | **Complement NB $\Delta$ F1** |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| **`L`** | Legal / Compliance *(Rarest)* | `15` | `58.33% → 61.67%` (**`+3.33%`**) | `61.67% → 64.44%` (**`+2.78%`**) | `47.00% → 57.67%` (**`+10.67%`**) |
+| **`PE`** | Performance Efficiency | `67` | `70.56% → 76.03%` (**`+5.48%`**) | `77.25% → 79.77%` (**`+2.52%`**) | `75.25% → 74.97%` (`-0.28%`) |
+| **`SC`** | Scalability | `22` | `56.67% → 58.33%` (**`+1.67%`**) | `58.02% → 59.57%` (**`+1.56%`**) | `63.19% → 61.97%` (`-1.22%`) |
+| **`O`** | Operational | `77` | `67.02% → 68.33%` (**`+1.31%`**) | `66.01% → 67.41%` (**`+1.40%`**) | `67.31% → 68.83%` (**`+1.52%`**) |
+| **`A`** | Availability | `31` | `74.44% → 74.44%` (`0.00%`) | `80.01% → 80.93%` (**`+0.92%`**) | `75.33% → 72.98%` (`-2.35%`) |
+| **`SE`** | Security | `125` | `83.21% → 83.74%` (**`+0.53%`**) | `79.08% → 79.87%` (**`+0.79%`**) | `75.43% → 76.83%` (**`+1.40%`**) |
+| **`F`** | Functional *(Majority)* | `444` | `92.03% → 92.11%` (`+0.08%`) | `89.48% → 89.68%` (`+0.20%`) | `87.38% → 88.03%` (`+0.65%`) |
+| **`MN`** | Maintainability | `24` | `37.78% → 37.78%` (`0.00%`) | `43.22% → 43.22%` (`0.00%`) | `43.00% → 45.22%` (**`+2.22%`**) |
+| **`FT`** | Fault Tolerance | `18` | `30.00% → 30.00%` (`0.00%`) | `33.89% → 33.89%` (`0.00%`) | `30.56% → 30.56%` (`0.00%`) |
+| **`LF`** | Look & Feel | `49` | `73.83% → 73.00%` (`-0.83%`) | `74.87% → 74.37%` (`-0.49%`) | `61.95% → 65.76%` (**`+3.81%`**) |
+| **`US`** | Usability | `85` | `75.79% → 73.29%` (`-2.50%`) | `71.17% → 70.14%` (`-1.04%`) | `64.72% → 63.69%` (`-1.03%`) |
+
+Per-class diagnostics confirm that Macro-F1 gains concentrate on **ISO/IEC 25010 quality attributes and rare minority NFRs** (`L` `+2.78%` SVM / `+10.67%` CNB, `PE` `+2.52%` F1 / `+5.48%` Recall, `SC` `+1.56%`, `O` `+1.40%`, `SE` `+0.79%`, `A` `+0.92%`) rather than gaming the majority `F` class (`+0.20%`).
+
+---
+
 ## 4. Real-World Validation on Avalanche Tooling (`arminreiter/avaxtoolkit`)
 
 To demonstrate real-world utility on modern decentralized infrastructure, we validated Req-TF-IDF on the production architecture and feature specifications of **[`arminreiter/avaxtoolkit`](https://github.com/arminreiter/avaxtoolkit)** (a local-first developer toolkit for the Avalanche ecosystem).
@@ -402,7 +443,8 @@ Req-TF-IDF/
 │   ├── fig1_architecture.png                 # System & Package Architecture Flowchart (300 DPI)
 │   ├── fig2_l2_shift_and_priors.png          # Dual-Action L2 Norm Shift & Prior Spectrum (300 DPI)
 │   ├── fig3_benchmarks_and_ablation.png        # 30-Split Classifier Benchmarks & Ablation (300 DPI)
-│   └── fig4_single_vectorizer_comparison.png # Pure Single-Vectorizer & Unseen Safety Benchmark (300 DPI)
+│   ├── fig4_single_vectorizer_comparison.png # Pure Single-Vectorizer & Unseen Safety Benchmark (300 DPI)
+│   └── fig5_corpus_and_perclass.png          # 26-Corpus Calibration Volume & 11-Class Breakdown (300 DPI)
 ├── results/
 │   ├── benchmark_30splits_comparison.csv     # Verified 30-split evaluation metrics across all models
 │   └── avaxtoolkit_validation_results.json   # Real-world validation output on arminreiter/avaxtoolkit
