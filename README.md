@@ -215,6 +215,24 @@ To ensure strict scientific reproducibility and eliminate split bias, Req-TF-IDF
 | **Complement Naive Bayes** | 78.10 ± 3.75% | 62.83 ± 8.49% | **78.79 ± 3.70%** | **64.23 ± 8.14%** | **+1.40%** | **+1.40% Default (`64.71%` with opt-in Entropy)** |
 | **Balanced Random Forest** | 72.27 ± 3.64% | 58.18 ± 6.84% | **72.17 ± 4.53%** | **58.41 ± 6.55%** | **+0.23%** | **Zero Drop & Lower Variance ($\pm 6.55$ vs $\pm 6.84$)** |
 
+<div align="center">
+  <img src="figures/fig3_benchmarks_and_ablation.png" alt="Figure 3: 30-Split Classification Benchmarks and Component Ablation" width="100%"/>
+  <br/>
+  <em><strong>Figure 3:</strong> (a) 30-split Macro-F1 comparison across all four classifier families on <code>PROMISE_exp</code> (<code>N = 957</code>, 11 classes), with printed <code>± SD</code> values and scaled error whiskers for readability. (b) Live component ablation contrasting the synergistic default 150-term pipeline (peak Linear SVM at <strong>67.57%</strong>) against opt-in <code>entropy_dispersion=True</code> (peak Complement NB at <strong>64.71%</strong>).</em>
+</div>
+
+#### Component Ablation Breakdown (30 Stratified Splits, `PROMISE_exp`)
+
+| Pipeline Configuration | Linear SVM Acc / Macro-F1 | Complement NB Acc / Macro-F1 | Key Takeaway |
+| :--- | :---: | :---: | :--- |
+| `Standard TF-IDF` *(Baseline)* | 80.43 ± 3.54% / 66.79 ± 6.44% | 78.10 ± 3.75% / 62.83 ± 8.49% | Higher variance baseline |
+| `+ Modal Dampening Only` | 80.39 ± 3.49% / 66.78 ± 6.41% | 78.27 ± 3.68% / 63.05 ± 8.33% | Tightens variance & boosts CNB (`+0.22%`) |
+| `+ Structural Gating Only` | 80.64 ± 3.51% / 67.17 ± 6.13% | 78.13 ± 3.64% / 62.66 ± 8.26% | Isolates SLA & CRUD cues (`+0.38%` SVM) |
+| `+ Pure-RE 150 Priors Only` | 80.64 ± 3.87% / 67.25 ± 6.11% | 78.65 ± 3.85% / 64.47 ± 8.20% | Largest single domain-anchor gain |
+| **`Full Req-TF-IDF v1.1.1 (Default 150)`** | **80.85 ± 3.73% / 67.57 ± 5.84%** | **78.79 ± 3.70% / 64.23 ± 8.14%** | **Peak Linear SVM (`+0.78%` F1, lowest `±5.84` std)** |
+| `+ Extended 600 Priors` | 80.81 ± 3.80% / 67.29 ± 6.13% | 78.55 ± 3.87% / 63.36 ± 8.37% | Confirms `150` default beats `600` on precision |
+| `+ Opt-in Entropy-Dispersion` ($e_f$) | 80.53 ± 3.92% / 66.77 ± 6.65% | **79.10 ± 3.93% / 64.71 ± 8.35%** | **Peak Complement NB (`+1.88%` Macro-F1)** |
+
 ---
 
 ### Table 2: Comparison Across the Landscape of Foundation Models
@@ -339,7 +357,8 @@ Req-TF-IDF/
 │       └── pure_re_600_priors.json    # Extended 600-term frozen prior dictionary (SHA-256 verified)
 ├── figures/
 │   ├── fig1_architecture.png          # System & Package Architecture Flowchart (300 DPI)
-│   └── fig2_l2_shift_and_priors.png   # Dual-Action L2 Norm Shift & Prior Spectrum (300 DPI)
+│   ├── fig2_l2_shift_and_priors.png   # Dual-Action L2 Norm Shift & Prior Spectrum (300 DPI)
+│   └── fig3_benchmarks_and_ablation.png # 30-Split Classifier Benchmarks & Ablation (300 DPI)
 ├── results/
 │   ├── benchmark_30splits_comparison.csv     # Verified 30-split evaluation metrics across all models
 │   └── avaxtoolkit_validation_results.json   # Real-world validation output on arminreiter/avaxtoolkit
